@@ -467,6 +467,12 @@ local function withoutTime(act)
     return not startOf(act.startAt) and not startOf(act.completedAt)
 end
 
+local function recentlyUpdatedFirst(a, b)
+    local ua, ub = tonumber(a.updated) or 0, tonumber(b.updated) or 0
+    if ua ~= ub then return ua > ub end
+    return (a.title or "") < (b.title or "")
+end
+
 function Activities.Query(opts)
     opts = opts or {}
     local b = bucket()
@@ -502,9 +508,7 @@ function Activities.Query(opts)
             local first, second = a.startAt or math.huge, c.startAt or math.huge
             if first ~= second then return first < second end
         end
-        local ua, uc = tonumber(a.updated) or 0, tonumber(c.updated) or 0
-        if ua ~= uc then return ua > uc end
-        return (a.title or "") < (c.title or "")
+        return recentlyUpdatedFirst(a, c)
     end)
     return out
 end
@@ -1285,11 +1289,23 @@ end
 function Activities.InRange(fromE, toE, opts)
     opts = opts or {}
     local out = {}
-    local list = Activities.Query({ includeCancelled = opts.includeCancelled }) or {}
-    local i
-    for i = 1, #list do
-        local a = list[i]
-        if a.startAt and a.startAt >= fromE and a.startAt < toE then out[#out + 1] = a end
+    local b = bucket()
+    if not b then return out end
+
+    -- Preserve Query's input order for calendar entries with tied times and titles.
+    -- Sorting references avoids copying signup lists for off-screen activities.
+    local records = {}
+    for _, act in pairs(b.activities) do
+        if type(act) == "table" and type(act.id) == "string"
+            and (opts.includeCancelled or act.state ~= "cancelled") then
+            records[#records + 1] = act
+        end
+    end
+    table.sort(records, recentlyUpdatedFirst)
+    for i = 1, #records do
+        local act = records[i]
+        local start = startOf(act.startAt)
+        if start and start >= fromE and start < toE then out[#out + 1] = copy(act) end
     end
     table.sort(out, function(a, b)
         if a.startAt ~= b.startAt then return a.startAt < b.startAt end
