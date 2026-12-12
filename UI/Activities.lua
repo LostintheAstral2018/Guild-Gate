@@ -500,13 +500,25 @@ local function showGalleryMetadata(card, activity)
     C.SetShown(card.galleryPeople, card.count:GetText() ~= "")
 end
 
-local function selectFilter(ui, id)
+local function setFilter(ui, id)
     ui.filterId = id
     ui.page = 1
     for _, pill in ipairs(ui.pills) do
         pill:SetSelected(pill._id == id)
     end
+    Theme.SetText(ui.title, id == "unscheduled" and L.ACT_NO_TIME_TITLE or (L.TAB_ACTIVITIES or "Activities"), "title")
+end
+
+local function selectFilter(ui, id)
+    setFilter(ui, id)
     Activities.Refresh(ui)
+end
+
+function Activities.OpenUnscheduled()
+    local page = GW.Shell.GetPage("activities")
+    if not (page and page.ui) then return end
+    setFilter(page.ui, "unscheduled")
+    GW.Shell.ShowTab("activities")
 end
 
 function Activities.OpenMine()
@@ -794,12 +806,20 @@ function Activities.Refresh(ui)
     local acts = {}
     local mine = ui.filterId == "mine"
     if GW.Data and GW.Data.Activities and GW.Data.Activities.Query then
-        acts = GW.Data.Activities.Query(mine and { mine = true, upcoming = true } or { filter = ui.filterId }) or {}
+        local options = { filter = ui.filterId }
+        if mine then
+            options = { mine = true, upcoming = true }
+        elseif ui.filterId == "unscheduled" then
+            options = { unscheduled = true }
+        end
+        acts = GW.Data.Activities.Query(options) or {}
     end
     local has = type(acts) == "table" and #acts > 0
     local emptyTitle = L.ACTIVITIES_NOT_SCHEDULED or "No activities to show"
     local emptyText = canPost and L.ACTIVITIES_EMPTY_OFFICER or L.ACTIVITIES_EMPTY
-    if mine then
+    if ui.filterId == "unscheduled" then
+        emptyTitle, emptyText = L.ACT_NO_TIME_TITLE, L.ACT_NO_TIME_EMPTY
+    elseif mine then
         emptyTitle = "No upcoming sign-ups"
         emptyText = "Activities you join or organize appear here. Choose All to find something to join."
     end

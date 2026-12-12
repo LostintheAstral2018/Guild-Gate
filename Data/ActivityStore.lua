@@ -463,6 +463,10 @@ function Activities.Get(id)
     return nil
 end
 
+local function withoutTime(act)
+    return not startOf(act.startAt) and not startOf(act.completedAt)
+end
+
 function Activities.Query(opts)
     opts = opts or {}
     local b = bucket()
@@ -482,6 +486,7 @@ function Activities.Query(opts)
             if ok and filter ~= "all" and act.kind ~= filter then
                 ok = false
             end
+            if ok and opts.unscheduled then ok = withoutTime(act) end
             if ok and since then
                 local start = startOf(act.startAt)
                 ok = not act.completedAt and (not start or start >= since)
@@ -1294,8 +1299,14 @@ function Activities.InRange(fromE, toE, opts)
 end
 
 function Activities.Unscheduled()
-    local n, list, i = 0, Activities.Query({}) or {}, nil
-    for i = 1, #list do if not list[i].startAt and not list[i].completedAt then n = n + 1 end end
+    local b = bucket()
+    if not b then return 0 end
+    local n = 0
+    for _, act in pairs(b.activities) do
+        if type(act) == "table" and type(act.id) == "string" and act.state ~= "cancelled" and withoutTime(act) then
+            n = n + 1
+        end
+    end
     return n
 end
 

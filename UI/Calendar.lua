@@ -418,11 +418,11 @@ function Cal.Create(parent)
     ui.zone:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 4, 4)
     if ui.zone.SetWidth then ui.zone:SetWidth(math.floor(W / 2) - 8) end
     if ui.zone.SetMaxLines then pcall(ui.zone.SetMaxLines, ui.zone, 1) end
-    ui.free = C.Label(f, "", "help", Theme.Color.gold)
-    ui.free:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -4, 4)
-    if ui.free.SetWidth then ui.free:SetWidth(math.floor(W / 2) - 8) end
-    if ui.free.SetJustifyH then ui.free:SetJustifyH("RIGHT") end
-    if ui.free.SetMaxLines then pcall(ui.free.SetMaxLines, ui.free, 1) end
+    ui.free = C.Button(f, "", math.min(240, math.floor(W / 2) - 8), 22, function()
+        GW.Activities.OpenUnscheduled()
+    end)
+    ui.free:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -4, 0)
+    ui.free:Hide()
 
     C.SetShown(ui.month, false)
     return f
@@ -576,12 +576,8 @@ function Cal.Refresh(ui)
     end
     Theme.SetText(ui.zone, string.format(str("CAL_ZONE", "Times are your local time (%s)."), Tm.ZoneLabel(nowE)), "help")
     local free = GW.Data.Activities.Unscheduled and GW.Data.Activities.Unscheduled() or 0
-    if free > 0 then
-        Theme.SetText(ui.free, string.format(free == 1 and str("CAL_FREE1", "1 activity has no set time; see Activities.")
-            or str("CAL_FREE", "%d activities have no set time; see Activities."), free), "help")
-    else
-        Theme.SetText(ui.free, "", "help")
-    end
+    C.SetShown(ui.free, free > 0)
+    if free > 0 then ui.free:SetText(string.format(L.CAL_BROWSE_UNTIMED, free)) end
 end
 
 ------------------------------------------------------------------------
