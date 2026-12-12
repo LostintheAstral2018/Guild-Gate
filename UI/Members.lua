@@ -125,10 +125,7 @@ local function applyGeom(row)
 end
 
 local function rowEnsure(row)
-    if row._built then
-        applyGeom(row)
-        return
-    end
+    if row._built then return end
     row._built = true
     row.sanctumSelection = row:CreateTexture(nil, "BACKGROUND")
     row.sanctumSelection:SetAllPoints(row)
@@ -172,7 +169,6 @@ local function rowEnsure(row)
         local oc = Theme.Color.online or { 0.18, 0.77, 0.36 }
         pcall(row.dot.SetVertexColor, row.dot, oc[1] or oc.r or 0.18, oc[2] or oc.g or 0.77, oc[3] or oc.b or 0.36, 1)
     end
-    applyGeom(row)
     -- Class is the icon in the Class column; no class-name text.
 end
 
