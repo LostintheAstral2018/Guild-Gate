@@ -72,6 +72,7 @@ local timerEpoch = 0
 local deferredDump = false
 local helloSequence = 0
 local unsentRequests = {}
+local approvalReplay
 
 -- Session work belongs to one guild, just like saved records do. Never
 -- carry queued messages, callbacks or replay state across a guild change.
@@ -87,6 +88,7 @@ local function ensureGuild()
         queue, snapshotQueue, tries, parked, seen, peerInfo = {}, {}, {}, {}, {}, {}
         snapshotPending, snapshotFirst, snapshotLast = {}, 1, 0
         unsentRequests = {}
+        approvalReplay = nil
         requestParts = {}
         parkedCount, sending, pendingDump, deferredDump = 0, false, false, false
         newerNoticed, lastHelloAt, lastDumpAt, lastQAt = false, 0, 0, 0
@@ -426,6 +428,51 @@ local function channelFor(msg)
 end
 Sync._ChannelFor = channelFor
 
+local function approvalRequestFields(id, request)
+    local A = GW.Data.Activities
+    return { Sync.PROTO, "j", id, string.format("%.0f", request.seq), request.action,
+        request.role or "", request.status == "tentative" and "t" or "", A.CleanNote(request.note) or "" }
+end
+
+local function replayRealm()
+    local compat = GW.Compat
+    if compat and compat.CallNamed then return compat.CallNamed("GetRealmName") end
+    if compat and compat.GetRealmName then return compat.GetRealmName() end
+end
+
+-- Keep replay IDs outside the send queue. Normal traffic can take the
+-- next token, and a saved request is checked again before each send.
+local function nextApprovalReplay()
+    if not approvalReplay or not canSend() then return nil end
+    local A = GW.Data and GW.Data.Activities
+    if not (A and A.MyApprovalRequest) then return nil end
+    local replay, b = approvalReplay, bucket()
+    if replay.owner ~= playerName() or replay.realm ~= replayRealm()
+        or (replay.bucket and replay.bucket ~= b) then
+        if replay.message then tries[replay.message] = nil end
+        approvalReplay = false
+        return nil
+    end
+    if not replay.index then
+        if not (b and type(b.activities) == "table") then return nil end
+        replay.bucket = b
+        for id in pairs(b.activities) do
+            if A.MyApprovalRequest(id) then replay[#replay + 1] = id end
+        end
+        replay.index = 1
+    end
+    while replay.index <= #replay do
+        local id = replay[replay.index]
+        local request = A.MyApprovalRequest(id)
+        local msg = request and pack(approvalRequestFields(id, request))
+        if replay.message and replay.message ~= msg then tries[replay.message] = nil end
+        replay.message = msg
+        if msg then return msg end
+        replay.index = replay.index + 1
+    end
+    approvalReplay = false
+end
+
 local pump
 pump = function(credit)
     if not ensureGuild() then return end
@@ -438,9 +485,10 @@ pump = function(credit)
         snapshotFirst = snapshotFirst + 1
     end
     if snapshotFirst > snapshotLast then snapshotFirst, snapshotLast = 1, 0 end
-    if #queue == 0 then return end
+    local fromReplay = #queue == 0
+    local msg = queue[1] or nextApprovalReplay()
+    if not msg then return end
     refill(credit)
-    local msg = queue[1]
     local need = #msg
     if tokens < 1 or byteTokens < need then
         local wait = math.max((1 - tokens) / MSG_RATE, (need - byteTokens) / BYTE_RATE, 0.05)
@@ -454,12 +502,13 @@ pump = function(credit)
         return
     end
     sending = true
-    table.remove(queue, 1)
+    if not fromReplay then table.remove(queue, 1) end
     local ok, reason = false, "unavailable"
     if GW.Compat and GW.Compat.SendAddonMessage then
         ok, reason = GW.Compat.SendAddonMessage(GW.PREFIX, msg, channelFor(msg))
     end
     local delay = PUMP_INTERVAL
+    local retry = false
     if not ok then
         if reason == "size" then
             -- Drop this message; do not mark the whole channel dead.
@@ -473,7 +522,8 @@ pump = function(credit)
             local n = (tries[msg] or 0) + 1
             if n < MAX_TRIES then
                 tries[msg] = n
-                table.insert(queue, 1, msg)
+                retry = true
+                if not fromReplay then table.insert(queue, 1, msg) end
                 delay = 0.5 * (2 ^ (n - 1))
             else
                 tries[msg] = nil
@@ -494,6 +544,10 @@ pump = function(credit)
             lastStatus = Sync.STATUS_WAITING
         end
         if Sync.OnSent then pcall(Sync.OnSent, msg) end
+    end
+    if fromReplay and not retry and approvalReplay then
+        approvalReplay.index = approvalReplay.index + 1
+        approvalReplay.message = nil
     end
     if not later(delay, function()
         sending = false
@@ -930,12 +984,6 @@ function Sync.BroadcastActivity(act, op)
     return ok
 end
 
-local function approvalRequestFields(id, request)
-    local A = GW.Data.Activities
-    return { Sync.PROTO, "j", id, string.format("%.0f", request.seq), request.action,
-        request.role or "", request.status == "tentative" and "t" or "", A.CleanNote(request.note) or "" }
-end
-
 function Sync.BroadcastApprovalRequest(id, request)
     return Sync.SendRaw(approvalRequestFields(id, request))
 end
@@ -1365,6 +1413,9 @@ end
 
 function Sync.RequestSnapshot()
     if not ensureGuild() then return false, "no-guild" end
+    if approvalReplay == nil then
+        approvalReplay = { owner = playerName(), realm = replayRealm() }
+    end
     if lastHelloAt > 0 and (now() - lastHelloAt) < HELLO_COOLDOWN then
         return true, "cooldown"
     end
@@ -2005,6 +2056,7 @@ function Sync._Bucket()
 end
 
 function Sync._ResetForTest()
+    approvalReplay = nil
     requestParts = {}
     tokens, byteTokens, refillAt = MSG_BURST, BYTE_BURST, nil
     tries = {}
