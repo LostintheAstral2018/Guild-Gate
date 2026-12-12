@@ -105,13 +105,7 @@ function Chronicle.IngestNative()
     local b = bucket()
     if not b then return 0 end
     b.chronicle = b.chronicle or {}
-    local have, i = {}, 1
-    for i = 1, #b.chronicle do
-        local e = b.chronicle[i]
-        if type(e) == "table" and type(e.fp) == "string" then
-            have[e.fp] = true
-        end
-    end
+    local have, i
     local previous = lastHistory == b.chronicle and lastNative or {}
     local observed = {}
     local added = 0
@@ -123,7 +117,17 @@ function Chronicle.IngestNative()
                 fp = "game:" .. ev.text
             end
             observed[fp] = true
-            if not have[fp] and not previous[fp] then
+            -- Previously observed news is already accounted for. Only index
+            -- saved history when the client presents an unfamiliar fingerprint.
+            if not previous[fp] and not have then
+                have = {}
+                for j = 1, #b.chronicle do
+                    local entry = b.chronicle[j]
+                    local key = type(entry) == "table" and entry.fp
+                    if type(key) == "string" then have[key] = true end
+                end
+            end
+            if not previous[fp] and not have[fp] then
                 have[fp] = true
                 b.chronicle[#b.chronicle + 1] = {
                     t = tonumber(ev.t) or (time and time() or 0),
