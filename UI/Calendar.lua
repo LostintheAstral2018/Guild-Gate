@@ -510,14 +510,17 @@ function Cal.Refresh(ui)
     local guildKey = GW.Identity.GuildKey()
     local byKey, total = Cal.Bucket(days)
     local todayKey = Tm.DayKey(nowE)
-    ui.focusDay = nil
+    local monthStart = mode == "month" and Tm.MonthStart(anchor)
+    ui.focusDay = monthStart or days[1].start
+    if not monthStart or monthStart == Tm.MonthStart(nowE) then
+        for _, day in ipairs(days) do
+            if day.key == todayKey then
+                ui.focusDay = day.start
+                break
+            end
+        end
+    end
     local i
-    for i = 1, #days do
-        if days[i].key == todayKey then ui.focusDay = days[i].start end
-    end
-    if not ui.focusDay then
-        ui.focusDay = (mode == "month") and Tm.MonthStart(anchor) or days[1].start
-    end
     ui._days, ui._byKey, ui._total = days, byKey, total
 
     ui.weekPill:SetSelected(mode == "week")
