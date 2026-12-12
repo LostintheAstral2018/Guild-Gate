@@ -583,12 +583,21 @@ function Home.Create(parent)
         if row.dot then C.SetShown(row.dot, mem.online and true or false) end
     end
     local function showMember(mem)
+        local guild = GW.Identity.GuildKey()
+        local current
+        if guild and guild == ui.onlineGuild then
+            current = GW.Data.Members.Get(mem.guid or mem.name)
+        end
+        if not current or current.name ~= mem.name then
+            Home.Refresh(ui)
+            return
+        end
         -- Opening a member from Home jumps to the Members tab.
         if GW.Shell and GW.Shell.ShowTab then
             GW.Shell.ShowTab("members")
             local page = GW.Shell.GetPage and GW.Shell.GetPage("members")
             if page and page.ui and GW.Members and GW.Members.ShowDetail then
-                GW.Members.ShowDetail(page.ui, mem)
+                GW.Members.ShowDetail(page.ui, current)
             end
         end
     end
@@ -634,7 +643,7 @@ function Home.Refresh(ui)
     for i = 1, #shown do C.SetShown(shown[i], on) end
     C.SetShown(ui.empty, not on)
     if not on then
-        ui.onlineMembers, ui.onlineNeedsData, ui.onlineTwoColumns = nil, nil, nil
+        ui.onlineMembers, ui.onlineNeedsData, ui.onlineTwoColumns, ui.onlineGuild = nil, nil, nil, nil
         ui.onlineList:SetData({})
         ui.onlineSecond:SetData({})
         C.SetShown(ui.onlineSecond, false)
@@ -835,6 +844,7 @@ function Home.Refresh(ui)
         end
     end
 
+    ui.onlineGuild = guild
     local online = GW.Data.Members.Query({ onlineOnly = true, sort = "name" }) or {}
     local total, nOnline = GW.Data.Members.Count()
     if not total then
