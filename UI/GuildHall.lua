@@ -234,7 +234,17 @@ local function build(ui)
         local r=CreateFrame("Frame",nil,o); r:SetSize(850,38); r:SetPoint("TOPLEFT",4,-91-(i-1)*38); panel(r)
         r.icon=r:CreateTexture(nil,"ARTWORK"); r.icon:SetSize(20,20); r.icon:SetPoint("TOPLEFT",30,-9)
         r.text=label(r,"",62,10,640,22,"body")
-        r.btn=button(r,"Done",730,6,108,function() local text=D().Onboarding.Items()[i]; if text then D().Onboarding.Toggle(text); H.Refresh(ui) end end)
+        r.btn=button(r,"Done",730,6,108,function()
+            local O=D().Onboarding
+            if ui.view~="onboard" or not r._step then return end
+            -- A received checklist replaces the record before the view can repaint.
+            if ui.onboardRecord~=O.Raw() or O.IsDone(r._step)~=r._done then
+                H.Refresh(ui)
+                return
+            end
+            O.SetDone(r._step,not r._done)
+            H.Refresh(ui)
+        end)
         r.Click=function() r.btn:Click() end
         r.GetText=function() return (r._done and "Done — " or "To do — ")..(r.text:GetText() or "") end
         ui.checks[i]=r
@@ -382,8 +392,10 @@ function H.Refresh(ui)
         Theme.SetText(ui.recent,#rec>0 and table.concat(rec,", ") or (GW.L.UI_8F73FB4FEDB1 or "None recorded yet."),"body")
     else
         local items=D().Onboarding.Items(); local editing=off and ui.editingList
+        ui.onboardRecord=D().Onboarding.Raw()
         for i,r in ipairs(ui.checks) do
-            C.SetShown(r,items[i]~=nil and not editing)
+            r._step=not editing and items[i] or nil
+            C.SetShown(r,r._step~=nil)
             if items[i] then
                 local done=D().Onboarding.IsDone(items[i]); r._done=done
                 Theme.SetText(r.text,items[i],"body"); Theme.SetTextColor(r.text,done and (Theme.Color.goldBright or Theme.Color.gold) or Theme.Color.white)

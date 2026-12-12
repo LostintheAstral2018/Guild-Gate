@@ -712,11 +712,20 @@ local function charOnboard(create)
     return st
 end
 
+local function itemKey(text) return string.lower(text or "") end
+
 function O.Items()
     local b = bucket()
-    local out, i = {}, nil
+    local out, seen = {}, {}
     if not b then return out end
-    for i = 1, #b.onboard.items do out[i] = b.onboard.items[i] end
+    for _, item in ipairs(b.onboard.items) do
+        local key = itemKey(item)
+        -- Completion is stored by text, so identical steps share one row.
+        if not seen[key] then
+            seen[key] = true
+            out[#out + 1] = item
+        end
+    end
     return out
 end
 
@@ -726,8 +735,6 @@ function O.Raw()
 end
 
 function O.Has() return #O.Items() > 0 end
-
-local function itemKey(text) return string.lower(text or "") end
 
 function O.IsDone(text)
     local st = charOnboard(false)
