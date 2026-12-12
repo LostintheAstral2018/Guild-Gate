@@ -248,6 +248,14 @@ local function showEditor(ui)
             Theme.SetText(ui.edErr, L.ACT_WEEKLY_NEEDS_TIME or "Weekly activities need a clear day and time.", "help")
             return
         end
+        if ui.edId and not fields.startAt and ui.edTime:GetText():find("%S") then
+            local scheduled = GW.Data.Activities.Get(ui.edId)
+            if scheduled and scheduled.startAt then
+                ui._whenHint = L.ACT_EDIT_INVALID_SCHEDULE or "Enter a valid date and time, or clear Time to leave this activity unscheduled."
+                Theme.SetText(ui.edWhenHint, ui._whenHint, "help")
+                return
+            end
+        end
         local act, err
         if ui.edId then act, err = GW.Data.Activities.Update(ui.edId, fields)
         else act, err = GW.Data.Activities.Create(fields) end

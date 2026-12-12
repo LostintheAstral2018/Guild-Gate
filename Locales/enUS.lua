@@ -600,6 +600,7 @@ L.ACT_WHEN_NODATE     = "Add a day too (Fri, 12/18, tomorrow) to put it on the C
 L.ACT_WHEN_NOTIME     = "Add a time too (8pm, 20:30) to put it on the Calendar."
 L.ACT_WHEN_BADDATE    = "That date isn't clear; it will post as written, off the Calendar."
 L.ACT_WHEN_BADTIME    = "That time isn't clear; it will post as written, off the Calendar."
+L.ACT_EDIT_INVALID_SCHEDULE = "Enter a valid date and time, or clear Time to leave this activity unscheduled."
 L.NUDGE_SOON          = "%s starts in %d min (%s)."
 L.NUDGE_START         = "Starting now: %s."
 L.NUDGE_WHERE         = "Where: %s."

@@ -1225,10 +1225,14 @@ function Activities.ApplyRemote(rec, sender)
             local n = string.lower(Activities.SignupName(x) or "")
             return order[n] or 1000
         end
-        local pos = {}
-        for i = 1, #list do pos[list[i]] = i end
+        local pos, ranks = {}, {}
+        for i = 1, #list do
+            local signup = list[i]
+            pos[signup] = i
+            ranks[signup] = rank(signup)
+        end
         table.sort(list, function(x, y)
-            local rx, ry = rank(x), rank(y)
+            local rx, ry = ranks[x], ranks[y]
             if rx ~= ry then return rx < ry end
             return pos[x] < pos[y]
         end)
