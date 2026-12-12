@@ -325,7 +325,10 @@ function Home.Create(parent)
         rowHl:SetAllPoints(row)
         Theme.NativeHighlight(rowHl, 0.50)
         hit:SetScript("OnClick", function()
-            if GW.Shell and GW.Shell.ShowTab then GW.Shell.ShowTab("activities") end
+            local act = currentCardRecord(ui, row, row._act, GW.Data.Activities)
+            if act and GW.Calendar and GW.Calendar.ShowDetail then
+                GW.Calendar.ShowDetail(act)
+            end
         end)
         row.hit = hit
         row.action = C.Button(row, L.SIGN_UP or "Sign Up", 70, 18, function()
