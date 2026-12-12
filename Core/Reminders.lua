@@ -162,6 +162,7 @@ Reminders.LATE_GRACE = 300
 
 local timerHandle, timerDue, timerToken = nil, nil, 0
 local fallbackTimer
+local scheduledGuild
 
 local function opt(key, default)
     if not (GW.Storage and GW.Storage.Get) then return default end
@@ -328,7 +329,12 @@ end
 -- hour so a changed clock or a rescheduled activity can't drift.
 Reminders.MAX_WAIT = 3600
 
+local function reminderGuild()
+    return GW.Identity and GW.Identity.GuildKey and GW.Identity.GuildKey()
+end
+
 function Reminders.Reschedule()
+    scheduledGuild = reminderGuild()
     local list = Reminders.Due()
     local t = nowE()
     local nextDue = list[1] and list[1].due
@@ -395,6 +401,11 @@ function Reminders.Start()
     if GW.Events and GW.Events.On then
         GW.Events.On("GW_ACTIVITIES", function() Reminders.Reschedule() end, "nudge")
         GW.Events.On("GW_REQUESTS", function() Reminders.Reschedule() end, "nudge")
+        GW.Events.On("PLAYER_GUILD_UPDATE", function() Reminders.Reschedule() end, "nudge")
+        -- The player event can precede refreshed guild information.
+        GW.Events.On("GUILD_ROSTER_UPDATE", function()
+            if reminderGuild() ~= scheduledGuild then Reminders.Reschedule() end
+        end, "nudge")
     end
     -- Requests that ended while we were away are marked first.
     if GW.Data and GW.Data.Requests and GW.Data.Requests.Sweep then pcall(GW.Data.Requests.Sweep) end
