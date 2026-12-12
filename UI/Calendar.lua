@@ -743,6 +743,9 @@ local function paintDetail()
         Cal.HideDetail()
         return false
     end
+    if act.state == "cancelled" and p._act.state ~= "cancelled" and p._msgBad then
+        p._msg, p._msgBad = nil, nil
+    end
     p._act = act
     local Tm = T()
     local title = act.title or ""
@@ -940,7 +943,7 @@ function Cal.OpenSignup()
     local act, guildKey = p._act, p._guildKey
     GW.SignupDialog.Open(act, function(ok, why)
         if not currentDetail() or p._guildKey ~= guildKey or p._act.id ~= act.id then return end
-        if ok then p._msg, p._msgBad = nil, nil
+        if ok or why == "cancelled" then p._msg, p._msgBad = nil, nil
         elseif why == "changed" then
             p._msg, p._msgBad = str("ACT_SIGNUP_CHANGED", "This activity changed. Check its details and sign up again."), true
         else p._msg, p._msgBad = str("CAL_D_FAIL", "That didn't go through") .. " (" .. tostring(why) .. ").", true end
