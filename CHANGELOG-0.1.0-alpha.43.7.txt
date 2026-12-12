@@ -1,0 +1,3 @@
+# Guild Gate 0.1.0-alpha.43.7
+
+- Skip queued guildmates who go offline before their invite. Players whose online status is unknown remain eligible.

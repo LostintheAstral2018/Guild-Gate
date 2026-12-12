@@ -1,0 +1,15 @@
+LITA fonts bundled with Guild Gate
+==========================================
+
+LITA Astral Text (body): full printable ASCII and Latin-1. The copy
+in this folder has its OpenType GSUB table removed so ligatures are
+off. The branding original is unchanged.
+
+LITA Astral Titling (titles only): letters, digits, and a small set of
+punctuation. Missing ASCII: #$%*+<=>@[\]^_`{|}~
+The addon falls back to Astral Text (then the game's font) when a
+title would need a missing glyph.
+
+Both remain under the SIL Open Font License 1.1 (see OFL-LITA-Astral-Text.txt).
+LITA Astral Text is a modified derivative of Libre Caslon Text.
+LITA Astral Titling is an original design.

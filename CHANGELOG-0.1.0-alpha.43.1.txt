@@ -1,0 +1,12 @@
+## 0.1.0-alpha.43.1 — November 16, 2026 (Beta bug-fix release)
+
+- Rejoining an activity or offering help again now reaches other members correctly.
+- Members cannot remove another organizer's recap by changing its author.
+- Late approvals cannot reopen closed or expired help requests.
+- Queued plans stop being sent publicly when their contact is made hidden.
+- Long notes and other text boxes can scroll through wrapped text.
+- Automatic updates preserve unfinished message-of-the-day and member-note edits for the same guild/member.
+- Organizers can edit their existing activities even when new activity posting is restricted.
+- All mentor pairs are reachable through pages; mentor-directory rows no longer overlap the controls.
+
+Existing saved records and integrations are retained. Five new data/sharing check groups and 36 focused UI assertions passed using simulated game interfaces. These checks do not replace live multiplayer or in-game visual confirmation. Additional audit findings remain under repair; this is not a claim that every known issue is fixed.

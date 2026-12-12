@@ -1,0 +1,119 @@
+# Media source — Guild Gate
+
+On 2026-11-13 (0.1.0-alpha.25) the inner-frame sheets were replaced
+with original Guild Gate art, generated procedurally (Python/Pillow):
+inset.tga and inset_silver.tga are now 128×128 recessed game panels
+(raised 3-tone metal lip, cast-metal corner pieces, inner #000000
+falloff, faint metallic highlight). New files: panel_fill.tga (dark
+leather/stone grain), panel_header.tga (engraved metal header plaque),
+gold_divider.tga (fading gold rule), panel_well.tga (recessed well
+without the chunky gold lip). These are no longer byte-identical to
+Questing Gate's media/inset.tga and media/inset_silver.tga; QG still
+has the earlier 64×64 sheets and will receive the same treatment in a
+later pass. Outer-frame art (edge_*, corner_*, gem_bottom, plaque,
+crest) is unchanged.
+
+
+On 2026-11-12 (0.1.0-alpha.8) the Questing Gate LITA frame kit was
+copied into this folder so Guild Gate can use the same window
+style, independently of QG being installed. Questing Gate was only
+read, never edited. Both addons are All Rights Reserved to Scott
+Hinojosa; reuse is by the same owner.
+
+Copied (or confirmed identical) from QuestingGate/media:
+bg_marble, corner_*, edge_*, plaque, crest, gem_bottom, gloss,
+inset, inset_silver, band_purple, band_blue, btn_black, btn_blue,
+btn_purple, btn_crimson, btn_glow_*, check, close, toggle, scroll,
+sb_track, sb_thumb, input, fade, glyphs, glow_round, glow_thin,
+glow_white.
+
+The LITA 9-loop rosette (`crest.tga` and `rosette.tga`, byte-identical)
+is the fallback for the top-center medallion when the player's guild
+tabard is not available.
+
+Guild Gate-only art (painted thumbs, header_twilight_castle,
+Media/Icons) is unchanged and is not used as window chrome.
+header_twilight_castle is right-side atmosphere on the Home header
+banner only. It is never the guild symbol. The player's live tabard
+(or the rosette fallback) is what appears on the hanging shield, the
+medallion, and the banner emblem. The tree from the design mockup is
+not in this folder and is never shown as a guild tabard.
+
+
+--- earlier notes ---
+
+These frame textures were copied from Questing Gate's media folder
+(/workspace/wow-addon/QuestingGate/media) on 2026-11-12 for Guild Gate, by the same owner. The Questing Gate originals were not
+edited. The marble background was not copied: Guild Gate uses a
+pure black (#000000) fill behind the gold rails.
+
+Art is all-rights-reserved with the addon (see LICENSE.txt).
+
+
+The LITA 9-loop rosette (`rosette.tga`, also present as `crest.tga`) is a
+byte-identical copy of Questing Gate's title-crest texture
+(`QuestingGate/media/crest.tga`), taken on 2026-11-12. Questing Gate's
+files were only read, never edited. This rosette is the fallback symbol
+on Guild Gate's crest and banners when the player's guild tabard
+is not available. When tabard data is available, those locations show
+the guild's own emblem and colors instead.
+
+
+Painted illustrations (November 12, 2026), prepared as power-of-two
+32-bit TGAs for in-game use. Source JPEGs are kept in the project
+art-in folder and are not shipped in the addon zip. The textures are
+all-rights-reserved with the addon (see LICENSE.txt).
+
+- header_twilight_castle.tga (1024x512) — Home header. 16:9 source,
+  cropped vertically to 2:1. The left third is already faded to black
+  so guild text can sit on the left and the castle reads on the right.
+- thumb_openworld.tga (512x256) — activity cards of open-world type
+  (windmill and fields).
+- thumb_dungeon.tga (512x256) — activity cards of dungeon type
+  (arched entrance).
+- thumb_social.tga (512x256) — activity cards of social type
+  (campfire in the woods).
+
+Activity cards pick a thumbnail by the activity's type, via
+Theme.ActivityThumb. The live addon never invents activities just to
+show these pictures.
+
+
+Gold line-art icons (November 12, 2026), drawn for Guild Gate.
+64x64 (and 128x128 glows) uncompressed 32-bit BGRA TGAs, bottom-left
+origin, Truevision footer, same format as the rest of the media.
+All-rights-reserved with the addon (see LICENSE.txt). They live in
+Media/Icons/ and are referenced by Theme.Icon.
+
+Nav: nav_home, nav_members, nav_activities, nav_requests, nav_chronicle,
+nav_officer, nav_settings.
+Header actions: act_bank, act_calendar, act_invite, act_chat, act_original.
+Card headers: card_banner, card_motd, card_requests, card_online.
+Buttons: btn_check, btn_deny, btn_signup, pager_prev, pager_next.
+Glows: glow_pill (128x128), glow_soft (64x64), used behind the selected
+nav pill and Sign Up.
+
+--- 0.1.0-alpha.19, 2026-11-13 ---
+
+The outer-frame textures (edge_top, edge_bottom, edge_left, edge_right,
+corner_tl, corner_tr, corner_bl, corner_br, gem_bottom, plaque, crest,
+gloss, and bg_marble) were re-copied from Questing Gate 2.0.0-beta.19
+(`QuestingGate/media`) into this folder. They were already byte-identical
+to the 2026-11-12 copies; the re-copy confirms they still match. Questing
+Gate was only read, never edited. Both addons are All Rights Reserved to
+Scott Hinojosa.
+
+Guild Gate 0.1.0-alpha.19 uses these files as the exact QG Art.lua outer
+frame (gold filigree rails, jewel corners, bottom gem, gold plaque,
+top-center rosette crest). The interior fill is a pure-black (#000000)
+underlay with the client's DialogBox background, same as QG beta.19;
+bg_marble is kept in this folder but is not the window fill.
+
+
+header_astral_sanctum.tga: Original ImageGen illustration based on Scott's
+approved Astral Sanctum Home mock (Library libfile_e05c68d094b081919d84a6072f72596f).
+Night violet stone arcade, gold orrery, purple crystal and foliage with a dark,
+text-free left side. Cropped and stored as a 512 x 128 game texture.
+
+Astral Sanctum Home trim, shade and constellation textures: original vector artwork
+created for Guild Gate. Source: render_home_trim.py in the release handoff.

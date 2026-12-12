@@ -1,0 +1,3 @@
+# Guild Gate 0.1.0-alpha.44.1
+
+- Clear the old selected date when pressing Today so New Activity starts on today’s date.

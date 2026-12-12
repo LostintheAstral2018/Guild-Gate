@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="GUILDGATE_TOGGLE" header="GUILDGATE" category="ADDONS">
+        GuildWaystation_ToggleBinding();
+    </Binding>
+</Bindings>

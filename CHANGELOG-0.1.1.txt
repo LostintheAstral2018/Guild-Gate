@@ -1,0 +1,4 @@
+# Guild Gate 0.1.1
+
+- Restored WoW's Social window on O. Shared Social and Friends shortcuts stay with the game.
+- Guild Gate still opens with J when available, /gg, the dedicated guild button where present, or your own Guild Gate key.

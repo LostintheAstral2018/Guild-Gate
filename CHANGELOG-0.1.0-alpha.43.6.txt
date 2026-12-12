@@ -1,0 +1,3 @@
+# Guild Gate 0.1.0-alpha.43.6
+
+- Give each invite wait its own timeout. An earlier wait can no longer cancel a later wait in the same invite run.

@@ -1,0 +1,11 @@
+## 0.1.0-alpha.43.2 — November 16, 2026 (Beta bug-fix release)
+
+Includes all 43.1 repairs, plus:
+- Incomplete wishlist, welcome and crafting messages cannot carry information between guilds after a guild switch.
+- A roster stays intact until every part of its replacement arrives. Interrupted updates no longer leave a partial roster.
+- Every pending help offer can be reached; decision controls fit their card.
+- All eligible activities are available when choosing a recap or thank-you.
+- Chronicle entries can be opened in full in a scrollable reader.
+- Recruitment prepares neutral chat text rather than assuming channel 2 is Trade. You choose the destination and send it yourself.
+
+Saved records and message compatibility are preserved. New focused checks passed, including a full 40-person roster and 20 bench places, plus 22 UI action assertions and three changed-file syntax checks. No old passing suites were repeated. Live visual and two-player confirmation remain outstanding. The deeper audit lists remaining risks separately; this release is not a blanket claim of perfect operation.

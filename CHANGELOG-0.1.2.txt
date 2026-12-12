@@ -1,0 +1,14 @@
+# Guild Gate 0.1.2
+
+- Guild Gate preferences are now available in WoW Options → AddOns → Guild Gate. They share the same saved values with Guild Gate’s own Settings page.
+- Home, the title, and side navigation are easier to read. Home has a clear message for characters without a guild. Guild members see a more prominent guild identity, message, and quick actions.
+- Member, Calendar, and Activities screens make empty states and next actions clearer. Activity sign-up retains its existing controls.
+- Requests, Crafts & Loot, Guild Hall and Diplomacy have clearer list and detail panels. The Hall still contains polls and mentoring.
+- Chronicle entries use clearer dates and sources. Officer Desk puts the existing tasks, attendance, and guild rules within reach.
+- Includes the 0.1.1 shortcut repair, so O opens WoW’s Social window by default.
+
+- Home restores the upper-left guild identity, gives activities more room for their own artwork, and adds engraved gold trim around the illustrated panels.
+
+- Home uses curved panel corners and a flowing gold-and-violet quick-action band. Activity dates stay visible.
+
+- Guild Gate repositions the sidebar immediately when a page opens.

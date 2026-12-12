@@ -1,0 +1,3 @@
+# Guild Gate 0.1.0-alpha.44.5
+
+- If an activity is renamed, rescheduled, or moved while you are signing up, Guild Gate asks you to check its details and sign up again. Switching guilds also stops the old signup.

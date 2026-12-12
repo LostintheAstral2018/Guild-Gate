@@ -1,0 +1,5 @@
+# Guild Gate 0.1.0-alpha.44
+
+- Keep cancelled plans cancelled and prevent open forms from saving to or restoring removed contacts.
+- Explain Diplomacy refresh failures and give each guild its own refresh wait.
+- Prevent Extend from shortening a help request when the guild lowers its time limit. Includes the approved calendar and invite hotfixes.

@@ -1,0 +1,4 @@
+# Guild Gate 0.1.0-alpha.44.7
+
+- Skip past activities in the sign-in reminder and stop scheduling expired alerts. Upcoming and undated activities still show.
+- Keep the advance reminder quiet once an event has started. The start reminder still works.

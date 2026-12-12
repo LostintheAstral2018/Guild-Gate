@@ -1,0 +1,7 @@
+# Guild Gate 0.1.0-alpha.44.9
+
+- Guild Gate keeps an open activity draft from posting or saving after you switch or leave guilds. It explains why and keeps your draft on screen.
+- The Calendar closes an open event when you switch guilds or the event is removed. A button in the old window can no longer act on an event in the new guild.
+- The activity roster closes if you leave or switch guilds. Its old controls can no longer edit the new guild's events.
+- Invite all stops sending when your guild changes. If the list gains someone while a confirmation is open, Guild Gate asks you to review it again.
+- Old Activities cards and Calendar rows ignore clicks after you switch guilds. If your signup status changed since the card was drawn, the card refreshes so you can review the new button before using it.

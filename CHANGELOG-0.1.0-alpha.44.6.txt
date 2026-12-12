@@ -1,0 +1,5 @@
+# Guild Gate 0.1.0-alpha.44.6
+
+- An open signup asks you to check an activity again if it was renamed, moved, or rescheduled. Switching guilds also stops the old signup.
+- Cancelled joint plans no longer offer invitations. A failed invitation leaves you on the plan with an explanation. A successful invitation opens the new draft for review.
+- Diplomacy reports whether a send finished or failed, and prevents a second click from sending a duplicate while the first request is queued.
