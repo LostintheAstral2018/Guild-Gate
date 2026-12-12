@@ -816,13 +816,15 @@ function Shell.ShowNow()
         if frame.Show then frame:Show() end
         if frame.Raise then pcall(frame.Raise, frame) end
         if GW.Sync and GW.Sync.Resume then GW.Sync.Resume() end
-        -- Catch up on the native guild event log (skipped while closed).
-        if GW.Data and GW.Data.Chronicle and GW.Data.Chronicle.IngestNative then
-            pcall(GW.Data.Chronicle.IngestNative)
-        end
         local tab = "home"
         if GW.Storage and GW.Storage.GetLastTab then
             tab = GW.Storage.GetLastTab() or "home"
+        end
+        local chroniclePage = tab == "chronicle" and pages.chronicle
+        local chronicleRefreshes = chroniclePage and chroniclePage.ui and GW.Chronicle and GW.Chronicle.Refresh
+        -- Chronicle refresh already imports cached native events when it opens.
+        if not chronicleRefreshes and GW.Data and GW.Data.Chronicle and GW.Data.Chronicle.IngestNative then
+            pcall(GW.Data.Chronicle.IngestNative)
         end
         Shell.ShowTab(tab)
         refreshShell(true)
