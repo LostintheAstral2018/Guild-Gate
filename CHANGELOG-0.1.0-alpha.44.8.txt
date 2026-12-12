@@ -1,0 +1,4 @@
+# Guild Gate 0.1.0-alpha.44.8
+
+- Guild Gate keeps an open activity draft from posting or saving after you switch or leave guilds. It explains why and keeps your draft on screen.
+- The Calendar closes an open event when you switch guilds or the event is removed. A button in the old window can no longer act on an event in the new guild.

@@ -1,0 +1,8 @@
+## Guild Gate 0.1.0-alpha.43.3 — agreement safeguards
+
+- Reject invalid agreement and joint-plan states received through guild sharing.
+- An accepted agreement's terms, identity and original proposal cannot be silently replaced by a newer sharing update.
+- Ended or declined agreements cannot be revived. Changed terms use a new proposal and fresh acceptance.
+- Preserve legitimate acceptance, rejection, ending and catching up after being offline.
+
+68 focused checks and a real-code message-receiver check passed using simulated game interfaces. Saved records, sharing format and existing permissions are retained. Real two-guild gameplay remains unverified. This release does not certify every open visual or combat-related issue.

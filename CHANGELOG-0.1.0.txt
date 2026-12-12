@@ -1,0 +1,6 @@
+# Guild Gate 0.1.0
+
+- Astral Sanctum fills Home with an illustrated guild hall, a larger live guild tabard, sweeping gold trim, and artwork matched to each upcoming activity.
+- Home adds a live online count, permission-aware Invite and Guild Chat shortcuts, and links to the full Activities, Members, and Requests pages.
+- Members, Calendar, Activities and sign-up, Requests, Crafts & Loot, Guild Hall and Diplomacy, Chronicle, Officer, and Settings use the redesigned interiors. Personal notes and officer notes remain separate. Polls and Mentors remain in Guild Hall.
+- The existing gold outer frame is preserved. Reminder, activity, Calendar, roster, and invite fixes from the preceding builds are included.

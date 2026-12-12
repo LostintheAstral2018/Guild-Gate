@@ -1,0 +1,7 @@
+Guild Gate 0.1.0-alpha.43.5 — readable officer rule controls
+
+- Officer Guild rules choices now resize and reposition when text size changes.
+- Preserve selected values, unsaved choices, permissions and save behavior.
+- Includes all 0.1.0-alpha.43.4 fixes.
+
+58 focused assertions passed across supported text sizes. Independent source review completed. Actual game font rendering and multiplayer/native-game checks remain unverified.

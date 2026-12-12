@@ -1,0 +1,5 @@
+Guild Gate 0.1.4
+
+- A queued Diplomacy message stays tied to the specific confirmed contact that the officer selected. Changing or removing that contact stops the rest of the transfer, even when the character is also listed under another contact.
+
+Includes the earlier visual and feature work in the 0.1.3 review build. See BIBLE.md for the cumulative changes.

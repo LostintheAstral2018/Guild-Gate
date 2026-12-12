@@ -1,0 +1,3 @@
+# Guild Gate 0.1.0-alpha.44.4
+
+- Check that you are still cancelling the activity you reviewed, and use the current signup count in the confirmation message.

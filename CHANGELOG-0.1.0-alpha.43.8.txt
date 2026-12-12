@@ -1,0 +1,3 @@
+# Guild Gate 0.1.0-alpha.43.8
+
+- Keep complete characters when shortening calendar titles and descriptions, including accented letters, non-Latin text and emoji.

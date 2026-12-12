@@ -1,0 +1,82 @@
+## Interface: 16001
+## Title: |cffD4AF37Guild Gate|r
+## Notes: Plan guild runs, find help and bring your guild together in WoW Forever.
+## Author: Scott Hinojosa
+## Version: 0.1.18
+## Category: Guild
+## IconTexture: Interface\AddOns\GuildWaystation\Media\crest
+## SavedVariables: GuildWaystationDB
+## SavedVariablesPerCharacter: GuildWaystationCharDB
+
+Bootstrap.lua
+Locales\enUS.lua
+Locales\Hall.lua
+Locales\esES.lua
+Locales\Interface.lua
+Core\Compatibility.lua
+Core\Time.lua
+Core\Events.lua
+Core\Storage.lua
+Core\PreferencesTransfer.lua
+Core\Migrations.lua
+Core\Identity.lua
+Core\Permissions.lua
+Core\Diagnostics.lua
+Core\Addon.lua
+Data\GuildProvider.lua
+Data\MemberProvider.lua
+Data\ActivityStore.lua
+Data\Cohosts.lua
+Data\Templates.lua
+Data\RequestStore.lua
+Data\ChronicleStore.lua
+Data\LootTable.lua
+Data\CompletionSuggestions.lua
+Data\Wishlist.lua
+Data\Crafting.lua
+Data\Welcome.lua
+Data\GuildHall.lua
+Data\Projects.lua
+Data\OfficerDesk.lua
+Data\Community.lua
+Data\Volunteers.lua
+Data\Recaps.lua
+Data\Diplomacy.lua
+Core\Sync.lua
+Core\DiplomacySync.lua
+Data\Roster.lua
+Data\Handoffs.lua
+Core\Invite.lua
+Core\SyncCheck.lua
+Core\Reminders.lua
+Core\GameCalendar.lua
+Core\Integrations.lua
+Core\Story.lua
+UI\Theme.lua
+UI\Lita.lua
+UI\Layout.lua
+UI\Components.lua
+UI\Home.lua
+UI\Activities.lua
+UI\Calendar.lua
+UI\SignupDialog.lua
+UI\TemplatePicker.lua
+UI\Roster.lua
+UI\Requests.lua
+UI\Crafts.lua
+UI\Welcome.lua
+UI\Community.lua
+UI\Diplomacy.lua
+UI\Projects.lua
+UI\Volunteers.lua
+UI\GuildHall.lua
+UI\Chronicle.lua
+UI\Officer.lua
+UI\OfficerDesk.lua
+UI\Members.lua
+UI\Settings.lua
+UI\Walkthrough.lua
+UI\Alert.lua
+UI\SelfCheck.lua
+UI\Checks.lua
+UI\Shell.lua

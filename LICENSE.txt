@@ -1,0 +1,8 @@
+Guild Gate. Copyright (c) 2026 Scott Hinojosa. All rights reserved.
+
+This is a personal hobby project. Players may download and use the addon
+for personal play. Copying, modifying, redistributing or re-uploading the
+code or art without written permission is not allowed.
+
+The bundled LITA Astral fonts are separate: they remain under the SIL Open
+Font License 1.1. See Media/Fonts/OFL-LITA-Astral-Text.txt.

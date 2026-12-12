@@ -1,0 +1,3 @@
+# Guild Gate 0.1.0-alpha.44.3
+
+- If an activity changes while you are confirming “Add to game calendar,” Guild Gate asks you to check the updated details before posting. Switching guilds closes the old activity confirmation without posting.

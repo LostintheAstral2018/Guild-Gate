@@ -1,0 +1,1611 @@
+{
+  "UI_3566BB5AA748": {
+    "source": "Browse and sign up for guild events, runs, and socials.",
+    "spanish": "Encuentra eventos, salidas y encuentros de hermandad y apúntate.",
+    "contexts": [
+      "UI/Activities.lua:553"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_FB40E804EC10": {
+    "source": "My upcoming",
+    "spanish": "Mis próximas actividades",
+    "contexts": [
+      "UI/Activities.lua:18"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CAL_EMPTY_MONTH": {
+    "source": "No scheduled activities",
+    "spanish": "Sin actividades programadas",
+    "contexts": [
+      "UI/Calendar.lua:210",
+      "UI/Calendar.lua:406"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_COMPLETED_EVIDENCE": {
+    "source": "Completed · confirmed by the organizer.",
+    "spanish": "Completada y confirmada por el organizador.",
+    "contexts": [
+      "UI/Calendar.lua:225",
+      "UI/Calendar.lua:846"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CAL_SUBTITLE": {
+    "source": "Guild activities and events.",
+    "spanish": "Actividades y eventos de hermandad.",
+    "contexts": [
+      "UI/Calendar.lua:248"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_MARK_COMPLETE": {
+    "source": "Mark complete",
+    "spanish": "Marcar completada",
+    "contexts": [
+      "UI/Calendar.lua:685"
+    ],
+    "linguisticReview": "pending"
+  },
+  "TIP_ACT_COMPLETE": {
+    "source": "Record that this activity took place. This does not confirm who attended.",
+    "spanish": "Confirmar que la actividad tuvo lugar. No confirma quién asistió.",
+    "contexts": [
+      "UI/Calendar.lua:687"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_I_ATTENDED": {
+    "source": "I attended",
+    "spanish": "Yo asistí",
+    "contexts": [
+      "UI/Calendar.lua:688",
+      "UI/Calendar.lua:824"
+    ],
+    "linguisticReview": "pending"
+  },
+  "TIP_ACT_I_ATTENDED": {
+    "source": "Save or remove your own attendance confirmation on this character. This does not share it with your guild.",
+    "spanish": "Guardar o quitar tu propia confirmación de asistencia en este personaje. No se comparte con la hermandad.",
+    "contexts": [
+      "UI/Calendar.lua:700"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_1E4DDE50DD04": {
+    "source": "Review requests",
+    "spanish": "Revisar peticiones",
+    "contexts": [
+      "UI/Calendar.lua:701"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_43B32533FF47": {
+    "source": "Co-host",
+    "spanish": "Coorganizador",
+    "contexts": [
+      "UI/Calendar.lua:714",
+      "UI/Calendar.lua:794"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_D50017D558B7": {
+    "source": "Invite a co-host or reply to an invitation. Co-hosts can manage the roster and invite attendees.",
+    "spanish": "Invitar a un coorganizador o responder a una invitación. Puede repartir grupos e invitar a los apuntados.",
+    "contexts": [
+      "UI/Calendar.lua:715"
+    ],
+    "linguisticReview": "pending"
+  },
+  "KIND_EVENTS": {
+    "source": "Event",
+    "spanish": "Evento",
+    "contexts": [
+      "UI/Calendar.lua:738"
+    ],
+    "linguisticReview": "pending"
+  },
+  "KIND_RUNS": {
+    "source": "Run",
+    "spanish": "Salida",
+    "contexts": [
+      "UI/Calendar.lua:738"
+    ],
+    "linguisticReview": "pending"
+  },
+  "KIND_SOCIAL": {
+    "source": "Social",
+    "spanish": "Social",
+    "contexts": [
+      "UI/Calendar.lua:738"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_D65EF673DB63": {
+    "source": "Request to join",
+    "spanish": "Pedir plaza",
+    "contexts": [
+      "UI/Calendar.lua:776",
+      "UI/SignupDialog.lua:136"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_7B3794CAF165": {
+    "source": "Retry withdrawal",
+    "spanish": "Reintentar retirada",
+    "contexts": [
+      "UI/Calendar.lua:782"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_84837A216817": {
+    "source": "Cancel request",
+    "spanish": "Cancelar petición",
+    "contexts": [
+      "UI/Calendar.lua:782"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_D3D6BE5C79C4": {
+    "source": "Review (",
+    "spanish": "Revisar (",
+    "contexts": [
+      "UI/Calendar.lua:786"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_2EFD646B9C2F": {
+    "source": "Co-host invite",
+    "spanish": "Invitación a coorganizar",
+    "contexts": [
+      "UI/Calendar.lua:794"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_CLEAR_ATTENDANCE": {
+    "source": "Undo my check-in",
+    "spanish": "Quitar mi confirmación",
+    "contexts": [
+      "UI/Calendar.lua:823"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_MY_ATTENDANCE": {
+    "source": "You confirmed your attendance privately.",
+    "spanish": "Confirmaste tu asistencia de forma privada.",
+    "contexts": [
+      "UI/Calendar.lua:847"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B52B36B7269F": {
+    "source": "Back",
+    "spanish": "Atrás",
+    "contexts": [
+      "UI/Calendar.lua:1070"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_BC981983E7F5": {
+    "source": "Next",
+    "spanish": "Siguiente",
+    "contexts": [
+      "UI/Calendar.lua:1072"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_BBFA773E5A63": {
+    "source": "Close",
+    "spanish": "Cerrar",
+    "contexts": [
+      "UI/Calendar.lua:1075",
+      "UI/Settings.lua:259"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_AF851D7FDDC7": {
+    "source": "Send offer",
+    "spanish": "Enviar oferta",
+    "contexts": [
+      "UI/Calendar.lua:1077"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_371E1639EBCE": {
+    "source": "Remove co-host",
+    "spanish": "Quitar coorganizador",
+    "contexts": [
+      "UI/Calendar.lua:1079",
+      "UI/Calendar.lua:1099"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_FA68888D213B": {
+    "source": "No co-host assigned.",
+    "spanish": "No hay coorganizador.",
+    "contexts": [
+      "UI/Calendar.lua:1090"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_816B8B59068E": {
+    "source": "No eligible guildmates are going.",
+    "spanish": "Ningún compañero que va cumple los requisitos.",
+    "contexts": [
+      "UI/Calendar.lua:1093"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6B5ADDDB6B1A": {
+    "source": "Cancel offer",
+    "spanish": "Cancelar oferta",
+    "contexts": [
+      "UI/Calendar.lua:1099"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_A20DEEEA615A": {
+    "source": "Guild sharing is unavailable. Try again.",
+    "spanish": "No se puede compartir ahora. Inténtalo de nuevo.",
+    "contexts": [
+      "UI/Calendar.lua:1118"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_251F14AD2514": {
+    "source": "The activity changed. Close and reopen Co-host.",
+    "spanish": "La actividad cambió. Cierra y abre Coorganizador.",
+    "contexts": [
+      "UI/Calendar.lua:1119"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_F7DC1F939FC8": {
+    "source": "Co-host this activity?",
+    "spanish": "¿Coorganizar esta actividad?",
+    "contexts": [
+      "UI/Calendar.lua:1146"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_2ADCD1AB75EE": {
+    "source": "You can help manage the group roster and invite attendees. The organizer keeps control of the activity.",
+    "spanish": "Puedes ayudar a repartir el grupo e invitar a los apuntados. El organizador mantiene el control de la actividad.",
+    "contexts": [
+      "UI/Calendar.lua:1147"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_BB54DB510A92": {
+    "source": "Accept",
+    "spanish": "Aceptar",
+    "contexts": [
+      "UI/Calendar.lua:1148"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_E45714907316": {
+    "source": "Not now",
+    "spanish": "Ahora no",
+    "contexts": [
+      "UI/Calendar.lua:1148",
+      "UI/Calendar.lua:1175"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B9E90B9A8A04": {
+    "source": "Review sign-up request",
+    "spanish": "Revisar petición de plaza",
+    "contexts": [
+      "UI/Calendar.lua:1173"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_12AEF7BD603A": {
+    "source": " pending. Approving places this member on the sign-up list.",
+    "spanish": " pendientes. Al aceptar, este miembro entra en la lista de apuntados.",
+    "contexts": [
+      "UI/Calendar.lua:1174"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_7B2C7F146ABA": {
+    "source": "Approve",
+    "spanish": "Aceptar",
+    "contexts": [
+      "UI/Calendar.lua:1175"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_COMPLETE_CHANGED": {
+    "source": "This activity changed. Check its details and try again.",
+    "spanish": "La actividad cambió. Revisa los datos e inténtalo de nuevo.",
+    "contexts": [
+      "UI/Calendar.lua:1192"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_COMPLETE_CONFIRM_T": {
+    "source": "Mark this activity complete?",
+    "spanish": "¿Marcar la actividad como completada?",
+    "contexts": [
+      "UI/Calendar.lua:1197"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_COMPLETE_CONFIRM": {
+    "source": "Confirm that this activity took place. Sign-ups will close and Guild Gate will share your confirmation with the guild.",
+    "spanish": "Confirma que la actividad tuvo lugar. Se cerrarán las inscripciones y se compartirá tu confirmación con la hermandad.",
+    "contexts": [
+      "UI/Calendar.lua:1198"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ACT_COMPLETE_SHOW_FAILED": {
+    "source": "Couldn't open the confirmation. Try again.",
+    "spanish": "No se pudo abrir la confirmación. Inténtalo de nuevo.",
+    "contexts": [
+      "UI/Calendar.lua:1200"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_97BFC723DBE2": {
+    "source": "The game calendar did not accept it.",
+    "spanish": "El calendario del juego no aceptó la actividad.",
+    "contexts": [
+      "UI/Calendar.lua:1280"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B59CF9ED55BB": {
+    "source": "Decline",
+    "spanish": "Rechazar",
+    "contexts": [
+      "UI/Calendar.lua:1149",
+      "UI/Calendar.lua:1176"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CHR_TO": {
+    "source": "To",
+    "spanish": "Para",
+    "contexts": [
+      "UI/Chronicle.lua:193"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CHR_FOR": {
+    "source": "For",
+    "spanish": "Por",
+    "contexts": [
+      "UI/Chronicle.lua:195"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CHR_NOTE": {
+    "source": "Note",
+    "spanish": "Nota",
+    "contexts": [
+      "UI/Chronicle.lua:204"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CHR_SAVE_RECAP": {
+    "source": "Save recap",
+    "spanish": "Guardar resumen",
+    "contexts": [
+      "UI/Chronicle.lua:293"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CHR_SEND_THANKS": {
+    "source": "Share thanks",
+    "spanish": "Dar las gracias",
+    "contexts": [
+      "UI/Chronicle.lua:323"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_F5D624EC749E": {
+    "source": "Chronicle entry",
+    "spanish": "Entrada de la Crónica",
+    "contexts": [
+      "UI/Chronicle.lua:352"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_FCF2C74FAF57": {
+    "source": "Guild news, activity recaps, and thanks from guildmates.",
+    "spanish": "Noticias de hermandad, resúmenes y agradecimientos de compañeros.",
+    "contexts": [
+      "UI/Chronicle.lua:382"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CHR_WRITE_RECAP": {
+    "source": "Write a recap",
+    "spanish": "Escribir resumen",
+    "contexts": [
+      "UI/Chronicle.lua:402"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CHR_THANK": {
+    "source": "Thank someone",
+    "spanish": "Dar las gracias",
+    "contexts": [
+      "UI/Chronicle.lua:404"
+    ],
+    "linguisticReview": "pending"
+  },
+  "CHR_TAKE_BACK": {
+    "source": "Take back",
+    "spanish": "Retirar",
+    "contexts": [
+      "UI/Chronicle.lua:470"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_4E0189273ED5": {
+    "source": "Click to read the complete entry.",
+    "spanish": "Haz clic para leer la entrada completa.",
+    "contexts": [
+      "UI/Chronicle.lua:480"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_F6268638DC9E": {
+    "source": "Hide thanks",
+    "spanish": "Ocultar agradecimientos",
+    "contexts": [
+      "UI/Chronicle.lua:529"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_0F6F7486F78A": {
+    "source": "No polls yet. Press New poll to ask the guild something.",
+    "spanish": "Aún no hay encuestas. Usa Nueva encuesta para preguntar a la hermandad.",
+    "contexts": [
+      "UI/Community.lua:79"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_833EF8863A56": {
+    "source": "New guild poll",
+    "spanish": "Nueva encuesta",
+    "contexts": [
+      "UI/Community.lua:104"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_002FF598115D": {
+    "source": "Question",
+    "spanish": "Pregunta",
+    "contexts": [
+      "UI/Community.lua:105"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_ED9A16FD7004": {
+    "source": "Option ",
+    "spanish": "Opción ",
+    "contexts": [
+      "UI/Community.lua:108"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_5309446108CD": {
+    "source": "Two to four options, 20 letters each. Leave the rest empty.",
+    "spanish": "De dos a cuatro opciones de 20 letras. Deja vacías las demás.",
+    "contexts": [
+      "UI/Community.lua:111"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_CC77AB794032": {
+    "source": "Lasts",
+    "spanish": "Duración",
+    "contexts": [
+      "UI/Community.lua:112"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6E9F01DD4196": {
+    "source": " — %d vote%s",
+    "spanish": " — %d voto%s",
+    "contexts": [
+      "UI/Community.lua:135"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_4CD9D8B19905": {
+    "source": "Asked by %s, %s — %s",
+    "spanish": "Pregunta de %s, %s — %s",
+    "contexts": [
+      "UI/Community.lua:145"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_11E76CA1F0ED": {
+    "source": "%d vote%s",
+    "spanish": "%d voto%s",
+    "contexts": [
+      "UI/Community.lua:151"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_10A2416102E3": {
+    "source": "Undo vote",
+    "spanish": "Retirar voto",
+    "contexts": [
+      "UI/Community.lua:153"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_64F872914186": {
+    "source": "Vote",
+    "spanish": "Votar",
+    "contexts": [
+      "UI/Community.lua:153"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_85DB4AF95000": {
+    "source": "My role",
+    "spanish": "Mi función",
+    "contexts": [
+      "UI/Community.lua:164"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_564F8C6E76FB": {
+    "source": "With",
+    "spanish": "Con",
+    "contexts": [
+      "UI/Community.lua:170"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_2C924E308820": {
+    "source": "Note",
+    "spanish": "Nota",
+    "contexts": [
+      "UI/Community.lua:178",
+      "UI/GuildHall.lua:190",
+      "UI/GuildHall.lua:224"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_4076D08D65AB": {
+    "source": "Pairs",
+    "spanish": "Parejas",
+    "contexts": [
+      "UI/Community.lua:202"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_15CF47DCBC70": {
+    "source": "Everyone listed",
+    "spanish": "Todos los inscritos",
+    "contexts": [
+      "UI/Community.lua:242"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_29ABD43A9DB1": {
+    "source": "Pick mentor",
+    "spanish": "Elegir mentor",
+    "contexts": [
+      "UI/Community.lua:249"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_66154383191B": {
+    "source": "Pick learner",
+    "spanish": "Elegir aprendiz",
+    "contexts": [
+      "UI/Community.lua:249"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_7212C54044FC": {
+    "source": "helping ",
+    "spanish": "ayudando a ",
+    "contexts": [
+      "UI/Community.lua:263"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_0E09F2E85DE3": {
+    "source": "Mentor: %s\nLearner: %s",
+    "spanish": "Mentor: %s\nAprendiz: %s",
+    "contexts": [
+      "UI/Community.lua:267"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_BAA41E9B20BB": {
+    "source": "Recruitment",
+    "spanish": "Reclutamiento",
+    "contexts": [
+      "UI/Community.lua:273"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_58A809111F18": {
+    "source": "Raid nights",
+    "spanish": "Noches de banda",
+    "contexts": [
+      "UI/Community.lua:295"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B37456C4530B": {
+    "source": "Contact",
+    "spanish": "Contacto",
+    "contexts": [
+      "UI/Community.lua:296"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_3FFB811F9BE6": {
+    "source": "About us",
+    "spanish": "Sobre nosotros",
+    "contexts": [
+      "UI/Community.lua:297"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_3E9E6DC06F0F": {
+    "source": "Prepared message",
+    "spanish": "Mensaje preparado",
+    "contexts": [
+      "UI/Community.lua:306"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_34FE2FEE38DF": {
+    "source": "Say what the guild wants. Guild Gate prepares a message; you choose where to post it.",
+    "spanish": "Explica qué busca la hermandad. Guild Gate prepara un mensaje y tú eliges dónde publicarlo.",
+    "contexts": [
+      "UI/Community.lua:333"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_14432C3BFEEB": {
+    "source": "What the guild is looking for, set by your officers. Nothing is posted for you.",
+    "spanish": "Lo que busca tu hermandad, elegido por los oficiales. No se publica nada por ti.",
+    "contexts": [
+      "UI/Community.lua:334"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_67B2E4FFE712": {
+    "source": "%d of %d characters",
+    "spanish": "%d de %d caracteres",
+    "contexts": [
+      "UI/Community.lua:348"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6F528041B7E1": {
+    "source": "Profession",
+    "spanish": "Profesión",
+    "contexts": [
+      "UI/Crafts.lua:189"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_A068A233B98D": {
+    "source": "Available guild crafters",
+    "spanish": "Artesanos de hermandad",
+    "contexts": [
+      "UI/Crafts.lua:191"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_C3CD636A585B": {
+    "source": "Actions",
+    "spanish": "Acciones",
+    "contexts": [
+      "UI/Crafts.lua:193"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_72FE8B37A3D8": {
+    "source": "Boss Loot",
+    "spanish": "Botín de jefes",
+    "contexts": [
+      "UI/Crafts.lua:325"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_C014FF014AF7": {
+    "source": "Item and who wants it",
+    "spanish": "Objeto y quién lo quiere",
+    "contexts": [
+      "UI/Crafts.lua:329"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_BDD1C9AB7A29": {
+    "source": "Browse boss loot",
+    "spanish": "Ver botín de jefes",
+    "contexts": [
+      "UI/Crafts.lua:331"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_ECDDA59AEA5E": {
+    "source": "Item",
+    "spanish": "Objeto",
+    "contexts": [
+      "UI/Crafts.lua:365"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B7B2A9413A3C": {
+    "source": "Guild members who want it",
+    "spanish": "Miembros que lo quieren",
+    "contexts": [
+      "UI/Crafts.lua:367"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_8891FC6AF6EA": {
+    "source": "Boss loot",
+    "spanish": "Botín de jefes",
+    "contexts": [
+      "UI/Crafts.lua:564"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_99D29B46B4D0": {
+    "source": "Diplomacy",
+    "spanish": "Diplomacia",
+    "contexts": [
+      "UI/Diplomacy.lua:73"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_2B32F30F4787": {
+    "source": "Manage guild contacts, agreements, and joint plans.",
+    "spanish": "Contactos entre hermandades, acuerdos y planes conjuntos.",
+    "contexts": [
+      "UI/Diplomacy.lua:75"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_18A496F49025": {
+    "source": "Guild contacts",
+    "spanish": "Contactos de hermandad",
+    "contexts": [
+      "UI/Diplomacy.lua:91"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_DABA7B5E60F4": {
+    "source": "No guild contacts yet. An officer can add one.",
+    "spanish": "Aún no hay contactos. Un oficial puede añadirlos.",
+    "contexts": [
+      "UI/Diplomacy.lua:116"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_83EC6E4888F6": {
+    "source": "I confirm this person represents that guild.",
+    "spanish": "Confirmo que esta persona representa a esa hermandad.",
+    "contexts": [
+      "UI/Diplomacy.lua:141"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6E6956D059EC": {
+    "source": "Visible to guild members",
+    "spanish": "Visible para la hermandad",
+    "contexts": [
+      "UI/Diplomacy.lua:142"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_F1F899DB0435": {
+    "source": "Guild contacts (%d)",
+    "spanish": "Contactos de hermandad (%d)",
+    "contexts": [
+      "UI/Diplomacy.lua:181"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6805E269C4F4": {
+    "source": "Guild contact",
+    "spanish": "Contacto de hermandad",
+    "contexts": [
+      "UI/Diplomacy.lua:198"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B96FE54C6BB2": {
+    "source": "Private conversation note",
+    "spanish": "Nota privada de conversación",
+    "contexts": [
+      "UI/Diplomacy.lua:198"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_32289E0FC7A4": {
+    "source": "Plan a joint activity",
+    "spanish": "Planear actividad conjunta",
+    "contexts": [
+      "UI/Diplomacy.lua:198"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_DD9C3BDCE1C6": {
+    "source": "Propose an agreement",
+    "spanish": "Proponer acuerdo",
+    "contexts": [
+      "UI/Diplomacy.lua:198"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_3FC547328759": {
+    "source": "Interests",
+    "spanish": "Intereses",
+    "contexts": [
+      "UI/Diplomacy.lua:201"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_477D5FBB4174": {
+    "source": "Faction: ",
+    "spanish": "Facción: ",
+    "contexts": [
+      "UI/Diplomacy.lua:201"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_EB797343DDB2": {
+    "source": "Our label: ",
+    "spanish": "Nuestra etiqueta: ",
+    "contexts": [
+      "UI/Diplomacy.lua:201"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_A2BC3A91DCF8": {
+    "source": "Private: saved on this character only. Never sent to either guild. Up to 1,000 characters.",
+    "spanish": "Privado: solo se guarda en este personaje. No se envía a ninguna hermandad. Hasta 1000 caracteres.",
+    "contexts": [
+      "UI/Diplomacy.lua:202"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_E04DAB70554C": {
+    "source": "Write the exact terms (up to 600 characters). Saving does not send or create a mutual agreement.",
+    "spanish": "Escribe los términos exactos, hasta 600 caracteres. Guardar no envía nada ni crea un acuerdo mutuo.",
+    "contexts": [
+      "UI/Diplomacy.lua:203"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_559BBCF79AD2": {
+    "source": "Add up to 400 characters. This shares your plan; it does not add an event to the game calendar.",
+    "spanish": "Hasta 400 caracteres. Comparte el plan sin crear un evento en el calendario del juego.",
+    "contexts": [
+      "UI/Diplomacy.lua:204"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_2CA6DA4BB600": {
+    "source": "New joint plan",
+    "spanish": "Nuevo plan conjunto",
+    "contexts": [
+      "UI/Diplomacy.lua:224"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_13F7E9D42DA7": {
+    "source": "New proposal",
+    "spanish": "Nueva propuesta",
+    "contexts": [
+      "UI/Diplomacy.lua:224"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_CBC32C8ADC14": {
+    "source": "Guild Hall",
+    "spanish": "Salón de hermandad",
+    "contexts": [
+      "UI/GuildHall.lua:99"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_3719BC57CA23": {
+    "source": "Trophy wall",
+    "spanish": "Muro de trofeos",
+    "contexts": [
+      "UI/GuildHall.lua:123"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_E6B5E966F661": {
+    "source": "Guild milestones and officer trophies.",
+    "spanish": "Hitos de hermandad y trofeos de oficiales.",
+    "contexts": [
+      "UI/GuildHall.lua:126"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_F17A8AC5C95E": {
+    "source": "Member spotlight",
+    "spanish": "Miembro destacado",
+    "contexts": [
+      "UI/GuildHall.lua:165",
+      "UI/GuildHall.lua:205"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_53071F10CA4F": {
+    "source": "See the member spotlight, join anniversaries, and recent newcomers.",
+    "spanish": "Miembro destacado, aniversarios de ingreso y nuevos compañeros.",
+    "contexts": [
+      "UI/GuildHall.lua:169"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_779D727539A5": {
+    "source": "Join anniversaries",
+    "spanish": "Aniversarios de ingreso",
+    "contexts": [
+      "UI/GuildHall.lua:175",
+      "UI/GuildHall.lua:213"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_86ECAF7C6165": {
+    "source": "An officer trophy celebrates something the whole guild did together.",
+    "spanish": "Un trofeo de oficiales celebra algo que logró toda la hermandad.",
+    "contexts": [
+      "UI/GuildHall.lua:188"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_768E0C1C6957": {
+    "source": "Title",
+    "spanish": "Título",
+    "contexts": [
+      "UI/GuildHall.lua:189"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_33082EDABB4E": {
+    "source": "Emblem",
+    "spanish": "Blasón",
+    "contexts": [
+      "UI/GuildHall.lua:191"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_3E5C16052122": {
+    "source": "New faces (last 30 days)",
+    "spanish": "Nuevos compañeros: últimos 30 días",
+    "contexts": [
+      "UI/GuildHall.lua:217"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_63AB0BDC32CA": {
+    "source": "Shows join dates recorded by Guild Gate. Older dates may be missing.",
+    "spanish": "Fechas de ingreso registradas por Guild Gate. Pueden faltar fechas antiguas.",
+    "contexts": [
+      "UI/GuildHall.lua:219"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_8D8340D32752": {
+    "source": "Choose a guildmate to thank or celebrate. It's a highlight, never a ranking.",
+    "spanish": "Elige un compañero para agradecerle o celebrar algo. Es un reconocimiento, nunca una clasificación.",
+    "contexts": [
+      "UI/GuildHall.lua:221"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6853C98A6F43": {
+    "source": "Member",
+    "spanish": "Miembro",
+    "contexts": [
+      "UI/GuildHall.lua:222"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_535B121EDFF1": {
+    "source": "Suggest picks someone at random who hasn't been featured lately.",
+    "spanish": "Sugerir elige al azar a alguien que no haya sido destacado hace poco.",
+    "contexts": [
+      "UI/GuildHall.lua:225"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_0E1BE117252A": {
+    "source": "An optional welcome checklist from your officers. Your ticks stay private on this computer.",
+    "spanish": "Primeros pasos opcionales de tus oficiales. Tus marcas quedan privadas en este equipo.",
+    "contexts": [
+      "UI/GuildHall.lua:231"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_C0450700756B": {
+    "source": "Up to eight short, optional steps for new members. Empty rows are left out.",
+    "spanish": "Hasta ocho pasos cortos y opcionales para nuevos miembros. Se omiten las filas vacías.",
+    "contexts": [
+      "UI/GuildHall.lua:254"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6BE885169380": {
+    "source": "Private notes stay here. Other guild contacts are confirmed by your officers, not verified by the game.",
+    "spanish": "Las notas privadas se quedan aquí. Los contactos los confirman tus oficiales, no el juego.",
+    "contexts": [
+      "UI/GuildHall.lua:289"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B142D389E5C5": {
+    "source": "Guild trophy earned: %s",
+    "spanish": "Trofeo de hermandad ganado: %s",
+    "contexts": [
+      "UI/GuildHall.lua:302"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_FA6954E63665": {
+    "source": "No one featured yet",
+    "spanish": "Aún no hay miembro destacado",
+    "contexts": [
+      "UI/GuildHall.lua:312",
+      "UI/GuildHall.lua:360"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_CAA286C06C2E": {
+    "source": "None coming up.",
+    "spanish": "No hay aniversarios próximos.",
+    "contexts": [
+      "UI/GuildHall.lua:326"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_4EBBD2BDF57D": {
+    "source": "Still ahead",
+    "spanish": "Por conseguir",
+    "contexts": [
+      "UI/GuildHall.lua:341"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_A520BAB651D9": {
+    "source": "Page %d of %d — %d of %d guild achievements earned",
+    "spanish": "Página %d de %d — %d de %d logros de hermandad",
+    "contexts": [
+      "UI/GuildHall.lua:354"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6A73FF1D3DB7": {
+    "source": "Chosen by %s, %s",
+    "spanish": "Elegido por %s, %s",
+    "contexts": [
+      "UI/GuildHall.lua:367"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_9A84AD318CFD": {
+    "source": "Officers can highlight a guildmate now and then, to say thanks or celebrate them.",
+    "spanish": "Los oficiales pueden destacar a un compañero para agradecerle o celebrar algo.",
+    "contexts": [
+      "UI/GuildHall.lua:368"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_C87C55223836": {
+    "source": "%s — %d year%s today!",
+    "spanish": "¡%s — %d año%s hoy!",
+    "contexts": [
+      "UI/GuildHall.lua:374"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_EF4F2BB76F0B": {
+    "source": "%s — %d year%s in %d day%s",
+    "spanish": "%s — %d año%s dentro de %d día%s",
+    "contexts": [
+      "UI/GuildHall.lua:375"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_32D1F052D083": {
+    "source": "No anniversaries today or in the next 14 days.",
+    "spanish": "No hay aniversarios hoy ni en los próximos 14 días.",
+    "contexts": [
+      "UI/GuildHall.lua:380"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_8F73FB4FEDB1": {
+    "source": "None recorded yet.",
+    "spanish": "Aún no hay registros.",
+    "contexts": [
+      "UI/GuildHall.lua:382"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_39FC72124884": {
+    "source": "Undo",
+    "spanish": "Deshacer",
+    "contexts": [
+      "UI/GuildHall.lua:391"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_E9B450D14BC2": {
+    "source": "Done",
+    "spanish": "Hecho",
+    "contexts": [
+      "UI/GuildHall.lua:391",
+      "UI/OfficerDesk.lua:271"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_805A515A4E15": {
+    "source": "%d of %d done. Your progress stays private.",
+    "spanish": "%d de %d completados. Tu progreso es privado.",
+    "contexts": [
+      "UI/GuildHall.lua:395"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_763E3EB77F74": {
+    "source": "Show reminder",
+    "spanish": "Mostrar recordatorio",
+    "contexts": [
+      "UI/GuildHall.lua:399"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_C20FB5A09411": {
+    "source": "Hide reminder",
+    "spanish": "Ocultar recordatorio",
+    "contexts": [
+      "UI/GuildHall.lua:399"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6512303B4B99": {
+    "source": "Guild-wide celebrations, not member scores. Nothing is granted in game.",
+    "spanish": "Celebraciones de toda la hermandad, sin puntuar miembros. No concede nada dentro del juego.",
+    "contexts": [
+      "UI/GuildHall.lua:403"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_E1EF278C2236": {
+    "source": "Join or create a guild in World of Warcraft. Your guild’s members, message, and activities will appear here.",
+    "spanish": "Únete a una hermandad o crea la tuya en World of Warcraft. Aquí aparecerán sus miembros, mensaje y actividades.",
+    "contexts": [
+      "UI/Home.lua:109"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_C40810F5C31D": {
+    "source": "Quick Actions",
+    "spanish": "Acciones rápidas",
+    "contexts": [
+      "UI/Home.lua:173"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B136609F0684": {
+    "source": "Invite",
+    "spanish": "Invitar",
+    "contexts": [
+      "UI/Home.lua:175"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_EB4D34ECF7DD": {
+    "source": "Guild Chat",
+    "spanish": "Chat de hermandad",
+    "contexts": [
+      "UI/Home.lua:180"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6A33A6734175": {
+    "source": "My Activities",
+    "spanish": "Mis actividades",
+    "contexts": [
+      "UI/Home.lua:186"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_DC3DECBB9384": {
+    "source": "Details",
+    "spanish": "Detalles",
+    "contexts": [
+      "UI/Home.lua:826"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_FCA0583E0462": {
+    "source": "%d online",
+    "spanish": "%d conectados",
+    "contexts": [
+      "UI/Home.lua:848"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_12D36198EF23": {
+    "source": "Guild roster, ranks, and member details.",
+    "spanish": "Lista de miembros, rangos y detalles.",
+    "contexts": [
+      "UI/Members.lua:258"
+    ],
+    "linguisticReview": "pending"
+  },
+  "PERSONAL_NOTE": {
+    "source": "Personal note",
+    "spanish": "Nota personal",
+    "contexts": [
+      "UI/Members.lua:804"
+    ],
+    "linguisticReview": "pending"
+  },
+  "OFFICER_GUILD_ACTIONS": {
+    "source": "Guild actions",
+    "spanish": "Acciones de hermandad",
+    "contexts": [
+      "UI/Officer.lua:136"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_EDA1C4BFD1DB": {
+    "source": "Officer · Guild management",
+    "spanish": "Oficiales · Gestión de hermandad",
+    "contexts": [
+      "UI/Officer.lua:298"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_308FF8B66EDF": {
+    "source": "Shared with officers. Keep member notes out of tasks.",
+    "spanish": "Compartido con los oficiales. No incluyas notas sobre miembros en las tareas.",
+    "contexts": [
+      "UI/OfficerDesk.lua:136"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_0F359D58A3B0": {
+    "source": "No officer tasks yet. Add a short task so it doesn't get lost.",
+    "spanish": "Aún no hay tareas. Añade una breve para no olvidarla.",
+    "contexts": [
+      "UI/OfficerDesk.lua:148"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_EBA941F4BA87": {
+    "source": "New officer task",
+    "spanish": "Nueva tarea de oficiales",
+    "contexts": [
+      "UI/OfficerDesk.lua:154"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_7BB0DDF9221C": {
+    "source": "Task",
+    "spanish": "Tarea",
+    "contexts": [
+      "UI/OfficerDesk.lua:155"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_7C9A7C0610C1": {
+    "source": "Detail",
+    "spanish": "Detalle",
+    "contexts": [
+      "UI/OfficerDesk.lua:156"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_9DD21DCD44A2": {
+    "source": "Keep it short. This is shared with officers, not a place for member notes.",
+    "spanish": "Sé breve. Se comparte con oficiales; no es un lugar para notas sobre miembros.",
+    "contexts": [
+      "UI/OfficerDesk.lua:157"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_0274C93C3257": {
+    "source": "Mark the people who showed up.",
+    "spanish": "Marca a las personas que asistieron.",
+    "contexts": [
+      "UI/OfficerDesk.lua:166"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_FE47BCADEF0E": {
+    "source": "No recent runs or events. Activities appear here from an hour before they start through 30 days after.",
+    "spanish": "No hay actividades recientes. Aparecen desde una hora antes de empezar hasta 30 días después.",
+    "contexts": [
+      "UI/OfficerDesk.lua:178"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_EC25FD0355AC": {
+    "source": "Pick a run or event",
+    "spanish": "Elige una actividad",
+    "contexts": [
+      "UI/OfficerDesk.lua:182",
+      "UI/OfficerDesk.lua:292"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_4E9F7A31EEF4": {
+    "source": "Present",
+    "spanish": "Presente",
+    "contexts": [
+      "UI/OfficerDesk.lua:188"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_C3114AD80251": {
+    "source": "Rules stay within WoW’s guild permissions.",
+    "spanish": "Las reglas respetan los permisos de hermandad del juego.",
+    "contexts": [
+      "UI/OfficerDesk.lua:222"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_24F096B221F9": {
+    "source": "Return",
+    "spanish": "Devolver",
+    "contexts": [
+      "UI/OfficerDesk.lua:271"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_56806A1FFDDE": {
+    "source": "Take",
+    "spanish": "Tomar",
+    "contexts": [
+      "UI/OfficerDesk.lua:271"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_61E05DA2A472": {
+    "source": "Reopen",
+    "spanish": "Reabrir",
+    "contexts": [
+      "UI/OfficerDesk.lua:271"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_98DB4F21823C": {
+    "source": "%d open — page %d of %d",
+    "spanish": "%d abiertas — página %d de %d",
+    "contexts": [
+      "UI/OfficerDesk.lua:277"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_5D350EB6BA57": {
+    "source": "Unsaved changes — press Save and share.",
+    "spanish": "Cambios sin guardar. Pulsa Guardar y compartir.",
+    "contexts": [
+      "UI/OfficerDesk.lua:293"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_996B21BD8E13": {
+    "source": "Using defaults. Nothing changes until an officer saves.",
+    "spanish": "Se usan los ajustes iniciales. Nada cambia hasta que un oficial guarde.",
+    "contexts": [
+      "UI/OfficerDesk.lua:320"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_46526A3C15F9": {
+    "source": "Only officers can open this workspace. Private and officer member notes are never shared.",
+    "spanish": "Solo los oficiales pueden abrir este espacio. Las notas privadas y de oficiales sobre miembros nunca se comparten aquí.",
+    "contexts": [
+      "UI/OfficerDesk.lua:322"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6582C6149DEC": {
+    "source": "Previous offer. This does not approve or decline anyone.",
+    "spanish": "Oferta anterior. No acepta ni rechaza a nadie.",
+    "contexts": [
+      "UI/Requests.lua:361"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_C3432D7AF57E": {
+    "source": "Next offer. This does not approve or decline anyone.",
+    "spanish": "Oferta siguiente. No acepta ni rechaza a nadie.",
+    "contexts": [
+      "UI/Requests.lua:362"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_0B82E663AAB2": {
+    "source": "Browse guild requests, offer help, and manage offers on your own requests.",
+    "spanish": "Pide u ofrece ayuda y gestiona las ofertas de tus propias peticiones.",
+    "contexts": [
+      "UI/Requests.lua:409"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_1116E9C92E44": {
+    "source": "Back to requests",
+    "spanish": "Volver a peticiones",
+    "contexts": [
+      "UI/Requests.lua:444"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_F62AE8AC7400": {
+    "source": "Not listed",
+    "spanish": "No aparece",
+    "contexts": [
+      "UI/Requests.lua:559"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_BADD385121C5": {
+    "source": "View details",
+    "spanish": "Ver detalles",
+    "contexts": [
+      "UI/Requests.lua:563"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_B5031C79BC4A": {
+    "source": "|cff%02x%02x%02x%s|r %d",
+    "spanish": "|cff%02x%02x%02x%s|r %d",
+    "contexts": [
+      "UI/Roster.lua:466"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_6311472D0024": {
+    "source": "That didn't go through",
+    "spanish": "No se pudo completar la acción",
+    "contexts": [
+      "UI/Roster.lua:536",
+      "UI/Roster.lua:601"
+    ],
+    "linguisticReview": "pending"
+  },
+  "ROSTER_INVITES_CHANGED": {
+    "source": "The invite list changed. Review the roster and try again.",
+    "spanish": "La lista de invitados cambió. Revisa el grupo e inténtalo de nuevo.",
+    "contexts": [
+      "UI/Roster.lua:595"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_E0049A66519C": {
+    "source": "On",
+    "spanish": "Sí",
+    "contexts": [
+      "UI/Settings.lua:75"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_E3DE5AB0CA4C": {
+    "source": "Off",
+    "spanish": "No",
+    "contexts": [
+      "UI/Settings.lua:75"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_5EDCFCB771A8": {
+    "source": "Select export code",
+    "spanish": "Seleccionar código",
+    "contexts": [
+      "UI/Settings.lua:242"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_D3F3EF51E589": {
+    "source": "Preview import",
+    "spanish": "Ver antes de importar",
+    "contexts": [
+      "UI/Settings.lua:250"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_80F845406453": {
+    "source": "Apply preferences",
+    "spanish": "Aplicar ajustes",
+    "contexts": [
+      "UI/Settings.lua:261"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_73733F420A51": {
+    "source": "At sign-in, see upcoming or undated activities you joined.",
+    "spanish": "Al conectarte, muestra las actividades próximas o sin fecha a las que te apuntaste.",
+    "contexts": [
+      "UI/Settings.lua:470"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_1028D69A2FEE": {
+    "source": "15 min",
+    "spanish": "15 min",
+    "contexts": [
+      "UI/Settings.lua:484"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_ADA9A2621CFD": {
+    "source": "Advance and start alerts use the activity’s scheduled time.",
+    "spanish": "Los avisos siguen la hora programada de la actividad.",
+    "contexts": [
+      "UI/Settings.lua:504"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_186DFDF66F72": {
+    "source": "Transfer preferences",
+    "spanish": "Copiar ajustes",
+    "contexts": [
+      "UI/Settings.lua:620"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_12BC46D937EA": {
+    "source": "Copy or restore personal preferences. Guild records, templates, chat, attendance and notes are excluded.",
+    "spanish": "Copia o restaura tus ajustes personales. No incluye datos de hermandad, plantillas, chat, asistencia ni notas.",
+    "contexts": [
+      "UI/Settings.lua:621"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_36B907B7DEFB": {
+    "source": "Guild Gate",
+    "spanish": "Guild Gate",
+    "contexts": [
+      "UI/Shell.lua:37"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_A89D64179469": {
+    "source": "Send request",
+    "spanish": "Enviar petición",
+    "contexts": [
+      "UI/SignupDialog.lua:163"
+    ],
+    "linguisticReview": "pending"
+  },
+  "WEL_CHAT_COMBAT": {
+    "source": "You can send a welcome after combat.",
+    "spanish": "Puedes dar la bienvenida después del combate.",
+    "contexts": [
+      "UI/Welcome.lua:198"
+    ],
+    "linguisticReview": "pending"
+  },
+  "UI_77DFD2135F4D": {
+    "source": "Cancel",
+    "spanish": "Cancelar",
+    "contexts": [
+      "UI/Welcome.lua:315"
+    ],
+    "linguisticReview": "pending"
+  }
+}

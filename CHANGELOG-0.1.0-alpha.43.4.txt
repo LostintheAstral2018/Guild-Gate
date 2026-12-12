@@ -1,0 +1,9 @@
+## Guild Gate 0.1.0-alpha.43.4 — settings and game-action repairs
+
+- Reminder controls no longer overlap or extend outside Settings.
+- Replace the ineffective reduced-motion switch with an accurate explanation that current artwork is static; preserve its saved preference.
+- Changing text size recalculates scrolling in existing multiline editors.
+- Queued group invitations skip players who have already joined.
+- Game-calendar submission stops when the game rejects event details instead of continuing with incomplete information.
+
+New focused simulated checks and independent source review cover the changed paths. Existing guild records, permissions and sharing are preserved. Actual game appearance, server confirmation, combat behavior and two-player delivery remain separate live checks. Includes the previous agreement safeguards. No new feature or blanket all-clear is claimed.
