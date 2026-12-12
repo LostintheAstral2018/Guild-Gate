@@ -261,22 +261,18 @@ function Members.Create(parent)
     else
         ui.searchBox:SetPoint("TOPRIGHT", ui.toolbar, "TOPRIGHT", 0, -4)
     end
-    ui.searchBox:SetScript("OnTextChanged", function()
-        ui.search = ui.searchBox:GetText() or ""
-        ui.page = 1
-        Members.RefreshList(ui)
-    end)
     ui.searchBox:SetScript("OnEnterPressed", function(self)
         if self.ClearFocus then self:ClearFocus() end
     end)
     ui.searchCap = C.Label(ui.searchBox, L.MEMBERS_SEARCH or "Search members…", "help", Theme.Color.dimGold)
     ui.searchCap:SetPoint("LEFT", ui.searchBox, "LEFT", 22, 0)
-    -- Hide the placeholder when the user types.
-    local _onTxt = ui.searchBox:GetScript("OnTextChanged")
-    ui.searchBox:SetScript("OnTextChanged", function(self, ...)
-        local txt = self:GetText() or ""
-        C.SetShown(ui.searchCap, txt == "")
-        if _onTxt then _onTxt(self, ...) end
+    ui.searchBox:SetScript("OnTextChanged", function(edit)
+        local text = edit:GetText() or ""
+        if text == ui.search then return end
+        ui.search = text
+        ui.page = 1
+        C.SetShown(ui.searchCap, text == "")
+        Members.RefreshList(ui)
     end)
     ui.onlineOnly = false
     ui.rank = nil
