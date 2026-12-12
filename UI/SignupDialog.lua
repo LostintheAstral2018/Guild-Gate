@@ -177,7 +177,7 @@ function Dialog.Submit()
         elseif current.state == "cancelled" then
             ok, why = false, "cancelled"
         elseif current.title ~= act.title or current.startAt ~= act.startAt or current.when ~= act.when
-            or current.where ~= act.where then
+            or current.where ~= act.where or (tonumber(current.capacity) or 0) ~= (tonumber(act.capacity) or 0) then
             ok, why = false, "changed"
         else
             ok, why = A.SignUp(act.id, {
