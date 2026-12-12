@@ -214,9 +214,15 @@ end
 -- would keep every name ever seen.
 local PEER_TTL = 24 * 60 * 60
 
+local lastPrunedPeers, lastPrunedAt
 local function prunePeers(b)
     if not b or type(b.peers) ~= "table" then return end
-    local cutoff, name, t = now() - PEER_TTL, nil, nil
+    local at = now()
+    -- Peer timestamps use whole seconds. Between messages in the same
+    -- second only fresh entries are added, so the expiry set cannot grow.
+    if b.peers == lastPrunedPeers and at == lastPrunedAt then return end
+    lastPrunedPeers, lastPrunedAt = b.peers, at
+    local cutoff, name, t = at - PEER_TTL, nil, nil
     for name, t in pairs(b.peers) do
         if type(t) ~= "number" or t < cutoff then
             b.peers[name] = nil
