@@ -156,6 +156,17 @@ local REASONS = {
     cap = "That's three thanks today. You can send more tomorrow.",
 }
 
+local function composerInCurrentGuild(ui)
+    return ui.composeGuild and ui.composeGuild == GW.Identity.GuildKey()
+end
+
+local function canSubmitComposer(ui)
+    if not ui.compose then return false end
+    if composerInCurrentGuild(ui) then return true end
+    Chronicle.Refresh(ui)
+    return false
+end
+
 local function buildComposer(ui, f)
     local ed = CreateFrame("Frame", nil, f)
     ed:SetPoint("TOPLEFT", 0, -98)
@@ -206,6 +217,7 @@ local function buildComposer(ui, f)
     ui.noteEdit = C.EditBox(ed, 560, 26, 80); ui.noteEdit:SetPoint("TOPLEFT", 130, -150)
     ui.composeMsg = label(ed, "", 40, 192, 760, 40, "help")
     ui.composeSave = button(ed, "Save recap", 470, 240, 150, function()
+        if not canSubmitComposer(ui) then return end
         if ui.compose == "recap" then
             local ok, why = D().Recaps.Save(ui.recapAct, ui.recapEdit:GetText())
             if ok then Chronicle.CloseComposer(ui, L.CHR_SAVED_RECAP or "Recap saved and shared with the guild.") return end
@@ -217,6 +229,7 @@ local function buildComposer(ui, f)
         end
     end)
     ui.composeRemove = button(ed, "Take down", 300, 240, 150, function()
+        if ui.compose ~= "recap" or not canSubmitComposer(ui) then return end
         if ui.recapAct and D().Recaps.Remove(ui.recapAct) then
             Chronicle.CloseComposer(ui, L.CHR_REMOVED_RECAP or "Recap taken down.")
         end
@@ -234,6 +247,7 @@ end
 function Chronicle.OpenComposer(ui, kind)
     if not ui then return end
     if not ui.composer then buildComposer(ui, ui.root) end
+    ui.composeGuild = GW.Identity.GuildKey()
     ui.compose = kind
     ui.pickPage = 1
     ui.msg, ui.notice = nil, nil
@@ -250,7 +264,7 @@ function Chronicle.OpenComposer(ui, kind)
 end
 
 function Chronicle.CloseComposer(ui, notice)
-    ui.compose = nil
+    ui.compose, ui.composeGuild = nil, nil
     ui.notice = notice
     Chronicle.Refresh(ui)
 end
@@ -570,6 +584,13 @@ end
 
 function Chronicle.Refresh(ui)
     if not ui then return end
+    if ui.compose and not composerInCurrentGuild(ui) then
+        ui.compose, ui.composeGuild, ui.recapAct, ui.thanksAct = nil, nil, nil, nil
+        ui.recapEdit:SetText("")
+        ui.toEdit:SetText("")
+        ui.noteEdit:SetText("")
+        ui.notice = L.CHR_DRAFT_GUILD_CHANGED
+    end
     if Theme.GetTextScale and ui.pillScale ~= Theme.GetTextScale() then Chronicle.LayoutPills(ui) end
     -- Ask the client for a fresh log; ingest whatever is already cached.
     if GW.Compat and GW.Compat.RequestGuildEventLog then

@@ -319,6 +319,7 @@ L.SYNC_WAITING      = "Local so far — waiting for another Guild Gate user in t
 L.SYNC_LOCAL        = "Saved on this account. Will share when another Guild Gate user is in the guild."
 
 L.CHR_BLURB         = "Events this addon has seen — not a complete guild history. Private notes are never recorded here."
+L.CHR_DRAFT_GUILD_CHANGED = "Draft closed. Open the composer again when your guild is available."
 L.CHR_EMPTY         = "Nothing has been recorded yet. Posted activities and requests will appear here."
 L.CHR_FROM_SYNC     = "from a guild member"
 L.CHR_ACT_CREATED   = "Activity posted"
