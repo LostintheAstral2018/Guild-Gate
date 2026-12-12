@@ -411,21 +411,35 @@ function Crafts.RequestRow(ui, r)
     local i
     for i = 1, math.min(#hit.crafters, 3) do names[i] = hit.crafters[i].name end
     local who = (#names == 1) and names[1] or nil
-    local body = string.format(str("CRAFT_REQ_CONFIRM", "Post a crafting request for %s? %s It ends in 3 days unless you extend it."),
-        hit.recipe, who and string.format(str("CRAFT_REQ_ASKS", "It asks %s."), who)
-            or string.format(str("CRAFT_REQ_ASKS_ANY", "Anyone who can craft it may offer (%s)."), table.concat(names, ", ")))
-    local function go()
-        local rec, why = Cr().RequestCraft(hit.recipe, who or names, hit.key)
-        if rec then
-            ui._msg = string.format(str("CRAFT_REQ_DONE", "Posted on Requests: %s."), rec.title or hit.recipe)
-        else
-            result(ui, false, why)
-        end
-        Crafts.Refresh(ui)
+    local R = GW.Data.Requests
+    local guild = GW.Identity.GuildKey()
+    local audience = who and string.format(str("CRAFT_REQ_ASKS", "It asks %s."), who)
+        or string.format(str("CRAFT_REQ_ASKS_ANY", "Anyone who can craft it may offer (%s)."), table.concat(names, ", "))
+    local function confirm()
+        local expiry = R.DefaultExpiry("crafting")
+        local duration = str("REQ_EXP_" .. expiry:upper(), expiry)
+        local body = string.format(str("CRAFT_REQ_CONFIRM", "Post a crafting request for %s? %s Duration: %s unless extended."),
+            hit.recipe, audience, duration)
+        C.Confirm(str("CRAFT_REQUEST", "Request craft"), body, str("REQ_POST", "Post"), str("CANCEL", "Cancel"), function()
+            if not guild or guild ~= GW.Identity.GuildKey() then
+                ui._msg = str("CRAFT_REQ_GUILD_CHANGED", "Your guild changed. Open the crafting request again.")
+                Crafts.Refresh(ui)
+                return
+            end
+            if R.DefaultExpiry("crafting") ~= expiry then
+                confirm()
+                return
+            end
+            local rec, why = Cr().RequestCraft(hit.recipe, who or names, hit.key)
+            if rec then
+                ui._msg = string.format(str("CRAFT_REQ_DONE", "Posted on Requests: %s."), rec.title or hit.recipe)
+            else
+                result(ui, false, why)
+            end
+            Crafts.Refresh(ui)
+        end)
     end
-    if not C.Confirm(str("CRAFT_REQUEST", "Request craft"), body, str("REQ_POST", "Post"), str("CANCEL", "Cancel"), go) then
-        return
-    end
+    confirm()
 end
 
 function Crafts.AskLoot(ui, e)

@@ -164,8 +164,21 @@ local function showEditor(ui)
     ui.edErr:SetPoint("BOTTOMLEFT", 24, 48)
     if ui.edErr.SetWidth then ui.edErr:SetWidth(240) end
 
-    local function closeEd() C.SetShown(ed, false) end
+    local function closeEd()
+        ui.edGuildKey = nil
+        C.SetShown(ed, false)
+    end
     ui.edSave = C.Button(ed, L.REQ_POST or "Post", 110, 26, function()
+        if not ui.edGuildKey or ui.edGuildKey ~= GW.Identity.GuildKey() then
+            Theme.SetText(ui.edErr, L.REQ_DRAFT_GUILD_CHANGED or "Your guild changed. This draft belongs to your previous guild.", "help")
+            return
+        end
+        local expiry = ui.edExp or "3d"
+        Requests.SetExpiry(ui, expiry)
+        if ui.edExp ~= expiry then
+            Theme.SetText(ui.edErr, L.REQ_EXP_REVIEW or "Review the new end time, then post again.", "help")
+            return
+        end
         local rec, err = GW.Data.Requests.Create({
             title = ui.edTitle:GetText() or "",
             category = ui.edCat or "other",
@@ -375,7 +388,8 @@ function Requests.Create(parent)
     ui.title:SetPoint("LEFT", ico, "RIGHT", 8, 0)
 
     ui.newBtn = C.Button(f, L.BTN_NEW_REQUEST or "New Request", 130, 24, function()
-        if not (GW.Data and GW.Data.Requests and GW.Data.Requests.CanCreate and GW.Data.Requests.CanCreate()) then
+        local guild = GW.Identity.GuildKey()
+        if not guild or not (GW.Data and GW.Data.Requests and GW.Data.Requests.CanCreate and GW.Data.Requests.CanCreate()) then
             GW.Print(reasonText("no-guild"))
             return
         end
@@ -388,6 +402,7 @@ function Requests.Create(parent)
         for j = 1, #(ui.edCatPills or {}) do
             ui.edCatPills[j]:SetSelected(ui.edCatPills[j]._id == "other")
         end
+        ui.edGuildKey = guild
         showEditor(ui)
         Requests.SetExpiry(ui, GW.Data.Requests.DefaultExpiry("other"))
     end, "purple")
