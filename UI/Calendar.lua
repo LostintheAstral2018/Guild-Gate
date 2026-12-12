@@ -130,6 +130,26 @@ local function fillEntry(b, act, nowE, guildKey)
     b:Show()
 end
 
+-- Reuse the day's visible rows when a member pages through a busy column.
+local function paintWeekEntries(col, list, cap, nowE, guildKey)
+    local pages = math.max(1, math.ceil(#list / cap))
+    col.page = math.min(col.page or 1, pages)
+    local offset = (col.page - 1) * cap
+    for i, entry in ipairs(col.entries) do
+        local act = i <= cap and list[offset + i]
+        if act then
+            fillEntry(entry, act, nowE, guildKey)
+        else
+            entry._act, entry._guildKey = nil, nil
+            entry:Hide()
+        end
+    end
+    C.SetShown(col.more, pages > 1)
+    if pages > 1 then
+        col.more:SetText(string.format("%d / %d  >", col.page, pages))
+    end
+end
+
 local function createMonthPreview(parent, height)
     local p = CreateFrame("Frame", nil, parent)
     p:SetSize(248, height)
@@ -321,9 +341,18 @@ function Cal.Create(parent)
             e:Hide()
             col.entries[j] = e
         end
-        col.more = Theme.CreateFontString(col.content, "OVERLAY", "help")
-        Theme.SetTextColor(col.more, Theme.Color.gold)
-        col.more:SetPoint("BOTTOM", col, "BOTTOM", 0, 8)
+        col.more = C.Button(col.content, "", colW - 10, 20, function()
+            local key = GW.Identity.GuildKey()
+            if ui.mode ~= "week" or not key or key ~= col.guildKey then return end
+            local list = ui._byKey and ui._byKey[col.dayKey] or {}
+            local cap = ui.weekEntryLimit or Cal.WEEK_ENTRIES
+            local pages = math.ceil(#list / cap)
+            if pages < 2 then return end
+            col.page = col.page % pages + 1
+            paintWeekEntries(col, list, cap, T().Now(), key)
+        end)
+        col.more:SetPoint("BOTTOM", col, "BOTTOM", 0, 1)
+        C.SetTooltip(col.more, str("CAL_DAY_NEXT", "Show the next page of activities for this day."))
         col:SetScript("OnClick", function(self) ui.selDay = self._day; Cal.Refresh(ui) end)
         ui.weekCols[i] = col
     end
@@ -518,21 +547,9 @@ function Cal.Refresh(ui)
             Theme.SetTextColor(col.day, isToday and (Theme.Color.goldBright or Theme.Color.gold) or Theme.Color.gold)
             Theme.SetText(col.date, string.format("%s %d", Tm.MonthShort(d.parts.month), d.parts.day), "help")
             Theme.SetTextColor(col.date, Theme.Color.white)
-            local list = byKey[d.key] or {}
-            local shownN = #list
-            local cap = ui.weekEntryLimit or Cal.WEEK_ENTRIES
-            if shownN > cap then shownN = cap end
-            local j
-            for j = 1, Cal.WEEK_ENTRIES do
-                local e = col.entries[j]
-                if j <= shownN then fillEntry(e, list[j], nowE, guildKey) else e._act, e._guildKey = nil, nil; e:Hide() end
-            end
-            if #list > shownN then
-                Theme.SetText(col.more, string.format(str("CAL_MORE", "+%d more"), #list - shownN), "help")
-                C.SetShown(col.more, true)
-            else
-                C.SetShown(col.more, false)
-            end
+            if col.dayKey ~= d.key or col.guildKey ~= guildKey then col.page = 1 end
+            col.dayKey, col.guildKey = d.key, guildKey
+            paintWeekEntries(col, byKey[d.key] or {}, ui.weekEntryLimit or Cal.WEEK_ENTRIES, nowE, guildKey)
         end
     else
         local mp = Tm.LocalParts(Tm.MonthStart(anchor))
