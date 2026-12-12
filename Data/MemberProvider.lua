@@ -80,38 +80,13 @@ local function hayFind(m, includeOfficer, search)
 end
 
 
-local function cmp(a, b, field)
-    if field == "level" then
-        local la, lb = tonumber(a.level) or 0, tonumber(b.level) or 0
-        if la ~= lb then return la < lb end
-        return less(lower(a.shortName or a.name), lower(b.shortName or b.name))
-    end
-    if field == "rank" then
-        local ra, rb = tonumber(a.rankIndex) or 99, tonumber(b.rankIndex) or 99
-        if ra ~= rb then return ra < rb end
-        return less(lower(a.shortName or a.name), lower(b.shortName or b.name))
-    end
-    if field == "class" then
-        local ca, cb = lower(a.class), lower(b.class)
-        if ca ~= cb then return less(ca, cb) end
-        return less(lower(a.shortName or a.name), lower(b.shortName or b.name))
-    end
-    if field == "online" then
-        -- Ascending: offline first. Default sortDir for Status is desc
-        -- (online first).
-        if (a.online and true or false) ~= (b.online and true or false) then
-            return not a.online
-        end
-        return less(lower(a.shortName or a.name), lower(b.shortName or b.name))
-    end
-    if field == "zone" then
-        local za, zb = lower(a.zone or a.area), lower(b.zone or b.area)
-        if za ~= zb then return less(za, zb) end
-        return less(lower(a.shortName or a.name), lower(b.shortName or b.name))
-    end
-    -- name
-    return less(lower(a.shortName or a.name), lower(b.shortName or b.name))
-end
+local sortKeys = {
+    level = function(m) return tonumber(m.level) or 0 end,
+    rank = function(m) return tonumber(m.rankIndex) or 99 end,
+    class = function(m) return lower(m.class) end,
+    online = function(m) return m.online and 1 or 0 end,
+    zone = function(m) return lower(m.zone or m.area) end,
+}
 
 function Members.Ranks()
     local seen, out = {}, {}
@@ -165,10 +140,27 @@ function Members.Query(opts)
             out[#out + 1] = m
         end
     end
+    -- Compute keys only for the filtered rows. Keep them local so edits
+    -- and fresh roster reads always use the current member data.
+    local names, keys = {}, {}
+    local keyFor = sortKeys[sort]
+    for i = 1, #out do
+        local member = out[i]
+        names[member] = lower(member.shortName or member.name)
+        if keyFor then keys[member] = keyFor(member) end
+    end
+    local function compare(a, b)
+        local x, y = keys[a], keys[b]
+        if x ~= y then
+            if sort == "class" or sort == "zone" then return less(x, y) end
+            return x < y
+        end
+        return less(names[a], names[b])
+    end
     if sortDir == "desc" then
-        table.sort(out, function(a, b) return cmp(b, a, sort) end)
+        table.sort(out, function(a, b) return compare(b, a) end)
     else
-        table.sort(out, function(a, b) return cmp(a, b, sort) end)
+        table.sort(out, compare)
     end
     return out
 end
