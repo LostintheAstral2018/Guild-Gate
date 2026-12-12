@@ -177,6 +177,12 @@ function U.Refresh(ui)
  if ui.dipEdit and ui.dipEdit~="contact"and not D.GetContact(ui.dipEditContact)then ui.dipEdit=nil;ui.msg=errors.missing end
  if not D.GetContact(ui.dipContact)then ui.dipContact=contacts[1]and contacts[1].id;ui.dipRemove=nil end
  local contact=D.GetContact(ui.dipContact)
+ local awaiting,total=D.PendingProposalCounts()
+ local agreementLabel=total>0 and ("Agreements ("..total..")")or "Agreements"
+ if e.agreementLabel~=agreementLabel then
+  e.modes[2]:SetText(agreementLabel)
+  e.agreementLabel=agreementLabel
+ end
  for _, pill in ipairs(e.modes) do pill:SetSelected(pill.viewID == ui.dipMode) end
  T.SetText(e.contactsTitle, string.format((GW.L.UI_F1F899DB0435 or "Guild contacts (%d)"), #contacts), "section")
  for i, row in ipairs(e.rows) do
@@ -187,7 +193,9 @@ function U.Refresh(ui)
    local selected = record.id == ui.dipContact
    row:SetText((selected and "› " or "") .. record.guildName)
    row.emblem:SetAlpha(selected and 1 or 0.65)
-   T.SetText(row.standing, "Our label: " .. record.standing, "help")
+   local count=awaiting[record.id]
+   local suffix=count and (" • "..count)or ""
+   T.SetText(row.standing, "Our label: " .. record.standing .. suffix, "help")
    T.SetTextColor(row.standing, selected and T.Color.gold or T.Color.silver)
   end
  end
@@ -216,7 +224,7 @@ function U.Refresh(ui)
    action(1,"Edit contact",function()openEditor(ui,"contact",contact)end);action(2,"Private notes",function()openEditor(ui,"note")end);action(3,"Remove contact",function()if ui.dipRemove==contact.id then local ok,why=D.RemoveContact(contact.id);result(ui,ok,why,"Contact removed.");ui.dipRemove=nil else ui.dipRemove=contact.id;ui.msg="Press Remove contact again to confirm. Saved agreements remain in history."end;refresh(ui)end)
   else
    local items=ui.dipMode=="joint"and D.JointActivities(contact.id)or D.Agreements(contact.id)
-   if ui.dipMode=="agreements"and off then for _,r in ipairs(D.Inbox())do if r.contactId==contact.id then items[#items+1]=r end end end
+   if ui.dipMode=="agreements"and off then for _,r in ipairs(D.Inbox(contact.id))do items[#items+1]=r end end
    if ui.dipFocusItem then
     for i,item in ipairs(items)do if item.id==ui.dipFocusItem then ui.dipItem=i;break end end
     ui.dipFocusItem=nil

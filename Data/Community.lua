@@ -227,13 +227,22 @@ function P.Vote(id, choice)
     local b = bucket()
     local p = b and b.polls[id or ""]
     if not p or p.state == "x" then return false, "missing" end
-    if not P.IsOpen(p) then return false, "closed" end
+    local t = now()
+    if not P.IsOpen(p, t) then return false, "closed" end
     choice = int(choice, 0, #p.options)
     if not choice then return false, "choice" end
     local name = me()
     if not validName(name) then return false, "name" end
     p.votes = p.votes or {}
-    p.votes[string.lower(name)] = { name = name, c = choice, at = math.floor(now()) }
+    local key = string.lower(name)
+    local previous = p.votes[key]
+    local at = math.floor(t)
+    if previous then
+        -- Keep the existing wire timestamp strictly increasing per voter.
+        at = math.max(at, (tonumber(previous.at) or 0) + 1)
+    end
+    if at > math.min(P.EndsAt(p), MAX_REV, t + 86400) then return false, "vote-order" end
+    p.votes[key] = { name = name, c = choice, at = at }
     share("BroadcastVotes", id, name)
     return true
 end

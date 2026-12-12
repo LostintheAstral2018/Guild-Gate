@@ -59,7 +59,27 @@ function D.SavePrivateNote(id,value)
  if not D.CanManage()then return false,"officer"end if not D.GetContact(id)then return false,"missing"end
  local p=private();if not p or not clean(value,1000)then return false,"note"end p.notes[id]=value;notify();return true
 end
-function D.Inbox()if not D.CanManage()then return {}end local p=private();return p and rows(p.inbox)or {}end
+function D.Inbox(contactId)
+ if not D.CanManage()then return {}end
+ local p=private()
+ return p and rows(p.inbox,contactId and function(r)return r.contactId==contactId end)or {}
+end
+function D.PendingProposalCounts()
+ local counts,total={},0
+ if not D.CanManage()then return counts,total end
+ local p=private()
+ local b=bucket()
+ if p and b then
+  for _,r in pairs(p.inbox)do
+   local c=b.contacts[r.contactId]
+   if r.state=="received"and not r.removed and c and not c.removed then
+    counts[r.contactId]=(counts[r.contactId]or 0)+1
+    total=total+1
+   end
+  end
+ end
+ return counts,total
+end
 function D.GetIncoming(id)if not D.CanManage()then return end local p=private();return p and clone(p.inbox[id])end
 function D.GetAgreement(id)local b=bucket();local r=b and b.agreements[id];if r and D.GetContact(r.contactId)then return clone(r)end return D.GetIncoming(id)end
 function D.Agreements(contactId)local b=bucket();return b and rows(b.agreements,function(r)return(not contactId or r.contactId==contactId)and D.GetContact(r.contactId)~=nil end)or {}end

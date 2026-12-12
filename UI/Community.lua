@@ -51,6 +51,7 @@ end
 local REASONS={
     ["no-guild"]="You are not in a guild.", question="Write a short question.", options="Give at least two different options.",
     ["too-many"]="You already have two open polls. Close one first.", denied="Only the poll's author or an officer can do that.",
+    ["vote-order"]="That vote changed too quickly to share again before the deadline.",
     closed="That poll has ended.", missing="That's no longer here.", officer="The game has not granted you officer permissions.",
     topics="Pick at least one topic.", name="Enter a player name.", same="Pick two different people.", already="They're already paired.",
 }
