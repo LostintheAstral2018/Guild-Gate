@@ -757,21 +757,34 @@ function Sync.RequestMessages(req, op)
     if #body <= cap then return { body } end
     if (op and op ~= "R") or #body > REQUEST_MAX_BYTES or #(req.offers or {}) > 200 then return nil, "size" end
     local chunks, pos, token = {}, 1, requestToken(body)
-    local keep = { [5] = true, [6] = true, [7] = true, [8] = true }
+    local prefix = packed({ esc(Sync.PROTO), "u", esc(req.id), esc(req.rev or 1), token }) .. "|"
+    -- Reserve three digits for each part number, as in the original envelope.
+    local room = cap - #prefix - #"999|999|"
+    if room < 1 then return nil, "size" end
     while pos <= #body do
-        local take = math.min(200, #body - pos + 1)
-        while take > 0 and not pack({ Sync.PROTO, "u", req.id, req.rev or 1, token, 999, 999, body:sub(pos, pos + take - 1) }, keep) do
-            take = take - 1
+        local take = math.min(200, room, #body - pos + 1)
+        local payload = esc(body:sub(pos, pos + take - 1))
+        if #payload > room then
+            -- Escaping a longer prefix cannot shorten it. Find the largest fit.
+            local low, high = 0, take - 1
+            while low < high do
+                local mid = math.floor((low + high + 1) / 2)
+                if #esc(body:sub(pos, pos + mid - 1)) <= room then
+                    low = mid
+                else
+                    high = mid - 1
+                end
+            end
+            take = low
+            payload = esc(body:sub(pos, pos + take - 1))
         end
         if take == 0 or #chunks >= REQUEST_MAX_PARTS then return nil, "size" end
-        chunks[#chunks + 1] = body:sub(pos, pos + take - 1)
+        chunks[#chunks + 1] = payload
         pos = pos + take
     end
     local out = {}
     for i = 1, #chunks do
-        local msg = pack({ Sync.PROTO, "u", req.id, req.rev or 1, token, i, #chunks, chunks[i] }, keep)
-        if not msg then return nil, "size" end
-        out[#out + 1] = msg
+        out[i] = prefix .. i .. "|" .. #chunks .. "|" .. chunks[i]
     end
     return out
 end
