@@ -213,8 +213,16 @@ function Requests.SetExpiry(ui, id)
     end
 end
 
-local function offerHelp(ui, req)
+local function currentBoardRequest(ui, req)
     if not req then return end
+    if not ui.boardGuildKey or ui.boardGuildKey ~= GW.Identity.GuildKey() then
+        Requests.Refresh(ui)
+        return
+    end
+    return req
+end
+
+local function offerHelp(ui, req)
     local ok, why = GW.Data.Requests.Offer(req.id)
     if not ok then GW.Print(reasonText(why)) end
     if ok and GW.Compat and GW.Compat.PlayUISound then GW.Compat.PlayUISound() end
@@ -236,7 +244,8 @@ local function tableLine(board, ui)
     row:SetScript("OnEnter", function() row.tint:Show() end)
     row:SetScript("OnLeave", function() row.tint:Hide() end)
     row:SetScript("OnClick", function()
-        if row.request then ui.selection = row.request.id; Requests.Refresh(ui) end
+        local req = currentBoardRequest(ui, row.request)
+        if req then ui.selection = req.id; Requests.Refresh(ui) end
     end)
     row.rule = Theme.GiltRule(row, 2, "ARTWORK", 1)
     row.rule:SetPoint("BOTTOMLEFT", 3, 0); row.rule:SetPoint("BOTTOMRIGHT", -3, 0)
@@ -254,9 +263,10 @@ local function tableLine(board, ui)
         field:SetWordWrap(false)
     end
     row.action = C.Button(row, "", 122, 24, function()
-        if not row.request then return end
-        if row.canOffer then offerHelp(ui, row.request)
-        else ui.selection = row.request.id; Requests.Refresh(ui) end
+        local req = currentBoardRequest(ui, row.request)
+        if not req then return end
+        if row.canOffer then offerHelp(ui, req)
+        else ui.selection = req.id; Requests.Refresh(ui) end
     end, "purple")
     row.action:SetPoint("RIGHT", -12, 0)
     return row
@@ -291,11 +301,14 @@ local function ensureRow(row, ui)
     if row.offers.SetMaxLines then pcall(row.offers.SetMaxLines, row.offers, 1) end
 
     row.offerBtn = C.Button(row, L.REQ_OFFER or "Offer help", 110, 24,
-        function() offerHelp(ui, row._req) end, "purple")
+        function()
+            local req = currentBoardRequest(ui, row._req)
+            if req then offerHelp(ui, req) end
+        end, "purple")
     row.offerBtn:SetPoint("TOPRIGHT", -18, -12)
 
     row.withdrawBtn = C.Button(row, L.REQ_WITHDRAW or "Withdraw offer", 120, 24, function()
-        local req = row._req
+        local req = currentBoardRequest(ui, row._req)
         if not req then return end
         local ok, why = GW.Data.Requests.WithdrawOffer(req.id)
         if not ok then GW.Print(reasonText(why)) end
@@ -307,7 +320,7 @@ local function ensureRow(row, ui)
     C.SetShown(row.withdrawBtn, false)
 
     row.closeBtn = C.Button(row, L.REQ_CLOSE or "Close", 80, 22, function()
-        local req = row._req
+        local req = currentBoardRequest(ui, row._req)
         if not req then return end
         local ok, why = GW.Data.Requests.Close(req.id)
         if not ok then GW.Print(reasonText(why)) end
@@ -318,7 +331,7 @@ local function ensureRow(row, ui)
 
     -- 0.1.0-alpha.37: the author can keep a request going longer.
     row.extendBtn = C.Button(row, L.REQ_EXTEND or "Extend", 80, 22, function()
-        local req = row._req
+        local req = currentBoardRequest(ui, row._req)
         if not req then return end
         local ok, why = GW.Data.Requests.Extend(req.id, GW.Data.Requests.ExpirySeconds(GW.Data.Requests.DefaultExpiry(req.category)))
         if not ok then GW.Print(reasonText(why)) end
@@ -341,7 +354,7 @@ local function ensureRow(row, ui)
         if slot.name.SetWidth then slot.name:SetWidth(98) end
         if slot.name.SetWordWrap then slot.name:SetWordWrap(false) end
         slot.yes = C.Button(slot, L.REQ_APPROVE or "Approve", 80, 20, function()
-            local req = row._req
+            local req = currentBoardRequest(ui, row._req)
             if not req or not slot._name then return end
             local ok, why = GW.Data.Requests.Approve(req.id, slot._name)
             if not ok then GW.Print(reasonText(why)) end
@@ -350,7 +363,7 @@ local function ensureRow(row, ui)
         end)
         slot.yes:SetPoint("LEFT", 100, 0)
         slot.no = C.Button(slot, L.REQ_DENY or "Deny", 70, 20, function()
-            local req = row._req
+            local req = currentBoardRequest(ui, row._req)
             if not req or not slot._name then return end
             local ok, why = GW.Data.Requests.Deny(req.id, slot._name)
             if not ok then GW.Print(reasonText(why)) end
@@ -476,6 +489,10 @@ end
 
 function Requests.Refresh(ui)
     if not ui then return end
+    local guild = GW.Identity.GuildKey()
+    if ui.boardGuildKey ~= guild then
+        ui.boardGuildKey, ui.selection, ui.page = guild, nil, 1
+    end
     local width = ui.root:GetWidth() or 0
     local height = ui.root:GetHeight() or 0
     if width == 0 then width = 876 end
