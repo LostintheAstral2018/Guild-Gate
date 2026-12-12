@@ -122,14 +122,14 @@ end
 -- Open for an activity. Returns false when signing up is not possible.
 function Dialog.Open(act, onDone)
     local A = GW.Data.Activities
-    if type(act) ~= "table" or act.state == "cancelled" then return false end
+    if type(act) ~= "table" or act.state == "cancelled" or act.completedAt then return false end
     build()
     local L = GW.L or {}
-    f.act, f.onDone, f.guildKey = act, onDone, GW.Identity.GuildKey()
     local player = GW.Compat.GetPlayerName()
     local mine = A.ParseSignup(A._SignupOf(act, player))
     local requiresApproval = act.approvalRequired and not A.SamePlayer(act.author, player)
     if requiresApproval and (mine or act.myApproval == "withdrawing") then return false end
+    f.act, f.onDone, f.guildKey = act, onDone, GW.Identity.GuildKey()
     local shown = GW.Story and GW.Story.Show and GW.Story.Show(act.title or "") or (act.title or "")
     Theme.SetText(f.title, requiresApproval and (GW.L.UI_D65EF673DB63 or "Request to join") or mine and (L.SIGNUP_CHANGE or "Change sign-up") or (L.SIGN_UP or "Sign Up"), "title")
     Theme.SetText(f.eventTitle, shown, "body")
@@ -166,6 +166,7 @@ end
 function Dialog.Submit()
     if not (f and f.act) then return false end
     local act, onDone = f.act, f.onDone
+    local role, status, note = f.role, f.status, f.note:GetText() or ""
     local A = GW.Data.Activities
     local ok, why
     if not f.guildKey or f.guildKey ~= GW.Identity.GuildKey() then
@@ -178,10 +179,19 @@ function Dialog.Submit()
             ok, why = false, "cancelled"
         elseif current.title ~= act.title or current.startAt ~= act.startAt or current.when ~= act.when
             or current.where ~= act.where or (tonumber(current.capacity) or 0) ~= (tonumber(act.capacity) or 0) then
+            if Dialog.Open(current, onDone) then
+                Dialog.SetRole(role)
+                Dialog.SetStatus(status)
+                f.note:SetText(note)
+                local L = GW.L or {}
+                Theme.SetText(f.usual, L.ACT_SIGNUP_CHANGED or "This activity changed. Check its details and sign up again.", "help")
+                if onDone then pcall(onDone, false, "changed") end
+                return false, "changed"
+            end
             ok, why = false, "changed"
         else
             ok, why = A.SignUp(act.id, {
-                role = f.role, status = f.status or false, note = f.note:GetText() or "", extras = true,
+                role = role, status = status or false, note = note, extras = true,
             })
         end
     end
