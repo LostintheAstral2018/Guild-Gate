@@ -1441,7 +1441,10 @@ function C.ActivityCard(parent, width, height)
                 self.signup:SetLabel(L.ACT_COMPLETED_SHORT or "Completed")
                 if self.signup.SetEnabledLook then self.signup:SetEnabledLook(false) end
             elseif act.approvalRequired then
-                self.signup:SetLabel(act.myApproval == "pending" and "Pending" or "Details")
+                local label = L.ACT_DETAILS or "Details"
+                if act.myApproval == "pending" then label = L.ACT_REQUEST_PENDING or "Request pending" end
+                if act.myApproval == "withdrawing" then label = L.ACT_WITHDRAWAL_PENDING or "Withdrawal queued" end
+                self.signup:SetLabel(label)
                 if self.signup.SetEnabledLook then self.signup:SetEnabledLook(true) end
             elseif signed and act.author and GW.Data.Activities.SamePlayer(act.author, GW.Compat.GetPlayerName()) then
                 -- The organizer stays on the list (they cancel instead).

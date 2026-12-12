@@ -38,6 +38,31 @@ local function samePlayer(a, b)
     return string.lower(sa) == string.lower(sb)
 end
 
+local function approvalKey(name)
+    local compat = GW.Compat
+    if type(name) ~= "string" or name == "" or name:find("[%c]") then return nil end
+    -- Use the exact character and realm throughout the request lifecycle.
+    -- UnitGUID can become available or disappear between send and reply.
+    local short, realm = name:match("^([^%-]+)%-(.+)$")
+    if not realm and compat then
+        -- The normalized realm name is for wire identity. Keep separators
+        -- in the local fallback so similarly named realms stay distinct.
+        if compat.CallNamed then
+            realm = compat.CallNamed("GetRealmName")
+        elseif compat.GetRealmName then
+            realm = compat.GetRealmName()
+        end
+    end
+    if type(realm) ~= "string" or realm == "" or realm:find("[%c]") then return nil end
+    return "name:" .. string.lower((short or name) .. "\031" .. realm)
+end
+
+local function ownApproval(act, name)
+    local key = approvalKey(name)
+    local requests = act and act._myApprovals
+    return key and type(requests) == "table" and requests[key] or nil
+end
+
 local function bucket()
     if GW.Storage and GW.Storage.GuildBucket then
         return GW.Storage.GuildBucket()
@@ -409,6 +434,7 @@ end
 
 local function copy(act)
     if type(act) ~= "table" then return nil end
+    local request = act.approvalRequired and ownApproval(act, playerName())
     local s, i = {}, 1
     if type(act.signups) == "table" then
         local j = 1
@@ -434,7 +460,7 @@ local function copy(act)
         completedAt = startOf(act.completedAt),
         provisional = act._cacheRelay ~= nil,
         approvalRequired = act.approvalRequired == true,
-        myApproval = act._myApproval and act._myApproval.state,
+        myApproval = request and request.state or nil,
         signups = s,
         created = act.created or 0,
         updated = act.updated or 0,
@@ -498,7 +524,9 @@ function Activities.Query(opts)
                 ok = not act.completedAt and (not start or start >= since)
             end
             if ok and opts.mine then
+                local request = act.approvalRequired and ownApproval(act, me)
                 ok = Activities.IsSigned(act, me) or samePlayer(act.author, me)
+                    or (request and (request.state == "pending" or request.state == "withdrawing"))
             end
             if ok then out[#out + 1] = copy(act) end
         end
@@ -861,7 +889,16 @@ local function publishApproval(act)
 end
 
 local function requestApproval(act, opts, withdrawing)
-    local seq = math.max(now() * 1000, (act._myApproval and act._myApproval.seq or 0) + 1)
+    local key = approvalKey(playerName())
+    if not key then return false, "name" end
+    local requests = type(act._myApprovals) == "table" and act._myApprovals or {}
+    local previousRequest = requests[key]
+    -- Old saves have no requester identity. Use their sequence only.
+    local legacy = act._myApproval
+    local legacySequence = type(legacy) == "table" and tonumber(legacy.seq) or 0
+    local previousSequence = tonumber(previousRequest and previousRequest.seq) or 0
+    local lastSequence = tonumber(act._myApprovalSequence) or 0
+    local seq = math.max(now() * 1000, legacySequence + 1, previousSequence + 1, lastSequence + 1)
     local rec = {
         seq = seq,
         action = withdrawing and "w" or "j",
@@ -870,12 +907,12 @@ local function requestApproval(act, opts, withdrawing)
         status = Activities.NormalizeStatus(opts.status),
         note = Activities.CleanNote(opts.note),
     }
-    local previousRequest = act._myApproval
-    act._myApproval = rec
     if not GW.Sync or not GW.Sync.BroadcastApprovalRequest or not GW.Sync.BroadcastApprovalRequest(act.id, rec) then
-        act._myApproval = previousRequest
         return false, "approval-sharing"
     end
+    requests[key] = rec
+    act._myApprovals = requests
+    act._myApprovalSequence = seq
     notify()
     return true, rec.state
 end
@@ -883,7 +920,7 @@ end
 function Activities.MyApprovalRequest(id)
     local b = bucket()
     local act = b and b.activities[id]
-    local r = act and act._myApproval
+    local r = ownApproval(act, playerName())
     if approvalOpen(act) and r and (r.state == "pending" or r.state == "withdrawing") then return r end
 end
 
@@ -988,7 +1025,7 @@ function Activities.ApplyApprovalDecision(id, sender, target, seq, decision)
     local b = bucket()
     local act = b and b.activities[id]
     if not act then return false, "missing" end
-    local r = act._myApproval
+    local r = ownApproval(act, playerName())
     if not act.approvalRequired or not r or r.seq ~= seq or not samePlayer(act.author, sender)
         or not samePlayer(target, playerName()) then return false, "denied" end
     if decision == "withdrawn" and r.state == "withdrawing" then
@@ -1014,7 +1051,8 @@ local function setApprovalList(act, list)
     end
     if not seen[GW.Permissions.PlayerKey(act.author)] then return false end
     act.signups = new
-    local me, r = playerName(), act._myApproval
+    local me = playerName()
+    local r = ownApproval(act, me)
     if r and r.state == "pending" and Activities.IsSigned(act, me) then
         r.state = "approved"
         if Activities.SeatOf(act, me) == "waitlist" then
@@ -1126,7 +1164,7 @@ function Activities.Withdraw(id, opts)
     end
     if act.approvalRequired then
         if opts.remote or not samePlayer(name, playerName()) then return false, "denied" end
-        local req = act._myApproval
+        local req = ownApproval(act, name)
         if not Activities.IsSigned(act, name) and not (req and (req.state == "pending" or req.state == "withdrawing")) then return false, "not-signed" end
         return requestApproval(act, opts, true)
     end
