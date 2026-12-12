@@ -533,9 +533,9 @@ end
 
 function Activities.OpenMine()
     if not GW.Shell then return end
-    GW.Shell.ShowTab("activities")
     local page = GW.Shell.GetPage("activities")
-    if page and page.ui then selectFilter(page.ui, "mine") end
+    if page and page.ui then setFilter(page.ui, "mine") end
+    GW.Shell.ShowTab("activities")
 end
 
 function Activities.Create(parent)
