@@ -159,25 +159,76 @@ local function refreshPolls(ui)
 end
 
 -- ---------------------------------------------------------------- mentors
+local function mentorIdentity(ui)
+    if ui.mineLoggedOut or not GW.Compat.IsInGuild() then return nil, nil end
+    local guild, player = GW.Identity.GuildKey(), GW.Compat.GetPlayerName()
+    if not guild or not player or player == "" then return nil, nil end
+    return guild, player
+end
+
+local function syncMentorDraft(ui)
+    local guild, player = mentorIdentity(ui)
+    if guild ~= ui.mineGuild or player ~= ui.minePlayer then
+        ui.mineGuild, ui.minePlayer = guild, player
+        ui.mineLoaded, ui.mineDirty, ui.mineNeedsInput = nil, false, true
+        ui.mineRole, ui.mineTopics = "l", 0
+        ui.mineNote:SetText("")
+    end
+    return guild
+end
+
+local function isMentorDraftCurrent(ui)
+    local guild, player = mentorIdentity(ui)
+    return guild ~= nil and guild == ui.mineGuild and player == ui.minePlayer
+end
+
+local function beginMentorEdit(ui)
+    if ui.view ~= "mentors" or not ui.root:IsShown() or not isMentorDraftCurrent(ui) then return false end
+    ui.mineDirty, ui.mineNeedsInput = true, false
+    return true
+end
+
 local function buildMentors(ui,f)
     sectionHeader(f, "Mentoring", "Opt in as a learner or helper, see who is listed, and browse current pairs.")
     local me=inset(f,4,74,854,136); ui.mineBox=me
     label(me,(GW.L.UI_85DB4AF95000 or "My role"),28,14,78,22,"label")
     ui.mineRole="l"; ui.mineTopics=0; ui.rolePills={}; ui.topicPills={}
+    ui.mineGuild, ui.minePlayer = mentorIdentity(ui)
     local x=110
     for _,v in ipairs({{"m","I can help"},{"l","I'd like help"},{"x","Not now"}}) do
-        local id=v[1]; local p; p,x=pill(me,v[2],x,10,function() ui.mineRole=id; ui.mineDirty=true; paint(ui) end); p._value=id; ui.rolePills[#ui.rolePills+1]=p
+        local id=v[1]; local p; p,x=pill(me,v[2],x,10,function()
+            if beginMentorEdit(ui) then ui.mineRole=id; paint(ui) end
+        end); p._value=id; ui.rolePills[#ui.rolePills+1]=p
     end
     label(me,(GW.L.UI_564F8C6E76FB or "With"),40,50,60,22,"help")
     x=110
     for i,t in ipairs(D().Mentors.TOPICS) do
         local k=i; local p; p,x=pill(me,t,x,46,function()
+            if not beginMentorEdit(ui) then return end
             local bit=2^(k-1); if D().Polls.Has(ui.mineTopics,k) then ui.mineTopics=ui.mineTopics-bit else ui.mineTopics=ui.mineTopics+bit end
-            ui.mineDirty=true; paint(ui)
+            paint(ui)
         end); p._k=k; ui.topicPills[#ui.topicPills+1]=p
     end
     label(me,(GW.L.UI_2C924E308820 or "Note"),40,90,60,22,"help"); ui.mineNote=C.EditBox(me,470,26,60); ui.mineNote:SetPoint("TOPLEFT",110,-86)
+    local noteBox = ui.mineNote:GetEditBox()
+    noteBox:HookScript("OnTextChanged",function(_, userInput)
+        if userInput then beginMentorEdit(ui) end
+    end)
+    if GW.Events and GW.Events.On then
+        GW.Events.On("PLAYER_GUILD_UPDATE",function() syncMentorDraft(ui) end,"mentor-draft")
+        GW.Events.On("PLAYER_LOGOUT",function()
+            ui.mineLoggedOut = true
+            syncMentorDraft(ui)
+        end,"mentor-draft")
+    end
     ui.mineSave=button(me,"Save and share",640,86,180,function()
+        if ui.view ~= "mentors" or not ui.root:IsShown() then return end
+        if not isMentorDraftCurrent(ui) or ui.mineNeedsInput then
+            syncMentorDraft(ui)
+            ui.msg=GW.L.CHR_DRAFT_GUILD_CHANGED or "Draft closed. Open the composer again when your guild is available."
+            paint(ui)
+            return
+        end
         local ok,why=D().Mentors.SetMine(ui.mineRole,ui.mineTopics,ui.mineNote:GetText()); say(ui,ok,why,ui.mineRole=="x" and "You're no longer listed." or "Shared with the guild.")
         if ok then ui.mineDirty=false; ui.mineLoaded=nil end; paint(ui)
     end)
@@ -221,7 +272,7 @@ local function buildMentors(ui,f)
     ui.pickClear=button(pr,"Clear",178,176,90,function() ui.pickMentor,ui.pickLearner=nil,nil; paint(ui) end)
 end
 local function refreshMentors(ui)
-    local Mn=D().Mentors; local mine=Mn.Mine(); local o=off()
+    local Mn=D().Mentors; local mine=syncMentorDraft(ui) and Mn.Mine(); local o=off()
     -- Load my entry only when it changed, so a refresh never wipes what I'm typing.
     local rev=mine and mine.rev or 0
     if not ui.mineDirty and ui.mineLoaded~=rev then
