@@ -177,7 +177,7 @@ local function showEditor(ui)
     local colW = math.floor((innerW - gap * 2) / 3)
     local x1, x2, x3 = 24, 24 + colW + gap, 24 + (colW + gap) * 2
     local rowY, rowLabelH = -190, 16
-    ui.edDate = fieldAt(L.ACT_FIELD_DATE2 or L.ACT_FIELD_DATE or "Date", x1, rowY, colW, 24, 20, rowLabelH)
+    ui.edDate = fieldAt(L.ACT_FIELD_DATE2 or L.ACT_FIELD_DATE or "Date", x1, rowY, colW, 24, 40, rowLabelH)
     ui.edTime = fieldAt(L.ACT_FIELD_TIME2 or L.ACT_FIELD_TIME or "Time", x2, rowY, colW, 24, 20, rowLabelH)
     ui.edCap = fieldAt(L.ACT_FIELD_CAP or "Capacity (0 = no limit)", x3, rowY, colW, 24, 4, rowLabelH)
     -- Group size, levels and role targets.
@@ -322,6 +322,9 @@ function Activities.FillEditor(ui, fields)
         local p = GW.Time.LocalParts(fields.startAt)
         ui.edDate:SetText(string.format("%d-%02d-%02d", p.year, p.month, p.day))
         ui.edTime:SetText(string.format("%02d:%02d", p.hour, p.min))
+    elseif fields.when ~= nil then
+        ui.edDate:SetText(fields.when)
+        ui.edTime:SetText("")
     end
     Activities.UpdateWhenHint(ui)
 end
@@ -396,7 +399,6 @@ function Activities.OpenEdit(act)
     Theme.SetText(ui.edErr, "", "help")
     ui.edId = act.id
     Activities.FillEditor(ui, act)
-    if not act.startAt then ui.edDate:SetText(act.when or "") end
     Theme.SetText(ui.edHeading, L.ACT_EDIT or "Edit activity", "title")
     ui.edSave:SetLabel(L.ACT_SAVE or "Save changes")
     return true
