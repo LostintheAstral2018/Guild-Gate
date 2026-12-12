@@ -374,12 +374,19 @@ function Chronicle.ShowEntry(ui, text)
         button(panel, "Close", 620, 258, 112, function() cover:Hide() end)
         ui.entryCover, ui.entryBody = cover, body
     end
+    ui.entryGuild = ui.entriesGuild
     ui.entryText = text or ""; ui.entrySetting = true
     ui.entryBody:SetText(ui.entryText); ui.entrySetting = false
     ui.entryCover:Show()
 end
 
 -- ------------------------------------------------------------- page
+
+local function currentRowEntry(row)
+    if row._data and row.entryGuild and row.entryGuild == GW.Identity.GuildKey() then
+        return row._data
+    end
+end
 
 function Chronicle.Create(parent)
     local f = CreateFrame("Frame", nil, parent)
@@ -482,18 +489,18 @@ function Chronicle.Create(parent)
             if row.text.SetHeight then row.text:SetHeight(31) end
             if row.text.SetJustifyV then row.text:SetJustifyV("TOP") end
             row.act = C.Button(row, L.CHR_TAKE_BACK or "Take back", 120, 22, function()
-                local h = row._e
+                local h = currentRowEntry(row)
                 if not h then return end
                 if h.thanks then D().Thanks.Withdraw(h.thanks)
                 elseif h.recap then D().Recaps.Remove(h.recap) end
             end)
             row.act:SetPoint("BOTTOMRIGHT", -8, 7)
             row:SetScript("OnClick", function()
-                if row._fullText then Chronicle.ShowEntry(ui, row._fullText) end
+                if currentRowEntry(row) and row._fullText then Chronicle.ShowEntry(ui, row._fullText) end
             end)
             C.SetTooltip(row, (GW.L.UI_4E0189273ED5 or "Click to read the complete entry."))
         end
-        row._e = e
+        row.entryGuild = ui.entriesGuild
         -- Mark the first entry of each local day in the filtered timeline.
         -- Keep dates readable when scrolling into the middle of a day.
         local previous = ui.entries and ui.entries[index - 1]
@@ -599,6 +606,12 @@ function Chronicle.Refresh(ui)
     if D() and D().Chronicle and D().Chronicle.IngestNative then
         pcall(D().Chronicle.IngestNative)
     end
+    local guild = GW.Identity.GuildKey()
+    if ui.entryGuild and ui.entryGuild ~= guild then
+        ui.entryCover:Hide()
+        ui.entryGuild, ui.entryText = nil, ""
+        ui.entryBody:SetText("")
+    end
     local filter = ui.filterId or "all"
     local entries = {}
     if D() and D().Recaps and D().Recaps.History then
@@ -621,7 +634,7 @@ function Chronicle.Refresh(ui)
         else Theme.SetText(ui.empty, empty, "body") end
     end
     if ui.list and ui.list.SetData then
-        ui.entries = entries
+        ui.entries, ui.entriesGuild = entries, guild
         ui.list:SetData(entries)
     end
     paintComposer(ui)
