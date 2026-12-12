@@ -119,10 +119,14 @@ function Time.LocalParts(startAt)
 end
 
 -- This player's local wall clock -> realm epoch.
-function Time.FromLocal(y, m, d, hh, mm)
+function Time.FromLocal(y, m, d, hh, mm, requireExact)
     local wall = Time.FromUTCParts(y, m, d, hh, mm)
-    local e = wall - Time.Offset(wall)
-    e = wall - Time.Offset(e)
+    local firstOffset = Time.Offset(wall)
+    local offset = Time.Offset(wall - firstOffset)
+    local e = wall - offset
+    -- A skipped local hour has no matching epoch. Keep a typed time
+    -- unscheduled when resolving the offset lands on another clock time.
+    if requireExact and offset ~= firstOffset and Time.Offset(e) ~= offset then return nil end
     return e + Time.Skew()
 end
 
@@ -394,7 +398,8 @@ function Time.Parse(dateStr, timeStr, nowE)
     if not y then return nil, "date" end
     local hh, mm = Time.ParseClock(timeStr)
     if not hh then return nil, "time" end
-    local e = Time.FromLocal(y, m, d, hh, mm)
+    local e = Time.FromLocal(y, m, d, hh, mm, true)
+    if not e then return nil, "time" end
     if not Time.Valid(e) then return nil, "range" end
     return e
 end
