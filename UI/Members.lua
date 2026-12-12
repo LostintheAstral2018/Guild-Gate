@@ -1030,7 +1030,6 @@ function Members.RefreshList(ui)
             slice[#slice + 1] = list[i]
         end
     end
-    ui.list:SetData(slice)
     C.SetShown(ui.none, total == 0)
     if ui.pager then
         C.SetShown(ui.pager, total > 0)
@@ -1061,7 +1060,8 @@ function Members.RefreshList(ui)
     elseif total == 0 then
         Members.ShowDetail(ui, nil)
     end
-    if ui.list.Refresh then ui.list:Refresh() end
+    -- SetData paints the rows using the refreshed member selection.
+    ui.list:SetData(slice)
     Members.PaintHeaders(ui)
 end
 
