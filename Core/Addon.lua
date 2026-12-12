@@ -92,6 +92,7 @@ local function slash(msg)
     end
     if msg == "reset" then
         GW.Storage.ResetPersonalSettings()
+        if GW.Reminders and GW.Reminders.Reschedule then pcall(GW.Reminders.Reschedule) end
         if GW.Shell and GW.Shell.ApplySettings then GW.Shell.ApplySettings() end
         GW.Compat.SetGuildKeyHookEnabled(true)
         GW.Print(L.SETTINGS_RESET_DONE)

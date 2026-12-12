@@ -184,6 +184,7 @@ end
 
 local function resetPersonalSettings(ui)
     GW.Storage.ResetPersonalSettings()
+    if GW.Reminders and GW.Reminders.Reschedule then pcall(GW.Reminders.Reschedule) end
     if GW.Compat and GW.Compat.SetGuildKeyHookEnabled then
         GW.Compat.SetGuildKeyHookEnabled(true)
     end
